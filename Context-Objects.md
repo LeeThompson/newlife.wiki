@@ -65,6 +65,34 @@ Text getters retrieve text that's suitable to be inserted directly into output.
 
 Condition methods retrieve booleans, enum string values, other objects or generally any output that shouldn't be shown directly to the player but is intended to be checked in if statements.
 
+
+----
+# Functions
+
+## Arousal
+
+| Function | Type | Scope | Mechanic/Item | Change | Parameters | Returns |
+| :------- | :--- | :---- | :------------ | :----- | :---- | :---- |
+| [addArousalTiny](#addarousaltiny-void) | Modify | PC/NPC | Arousal | Very small Increase | None  | Void |
+| [addArousalSmall](#addarousalsmall-void) | Modify | PC/NPC | Arousal | Small increase | None  | Void |
+| [addArousalMedium](#addarousalmedium-void) | Modify | PC/NPC | Arousal | Moderate increase | None  | Void |
+| [addArousalLarge](#addarousallarge-void) | Modify | PC/NPC | Arousal | Large increase | None  | Void |
+| [addArousalHuge](#addarousalhuge-void) | Modify | PC/NPC | Arousal | Very large increase | None  | Void |
+| [isArousalComfort](#isarousalcomfort-void) | Condition | PC/NPC | Arousal | Is arousal at or above the "comfort" threshold? | None  | Boolean |
+| [isArousalEnjoy](#isarousalenjoy-void) | Condition | PC/NPC | Arousal | Is arousal at or above the "enjoy" threshold? | None  | Boolean |
+| [isArousalClose](#isarousalclose-void) | Condition | PC/NPC | Arousal | Is arousal at or above the "close" threshold? | None  | Boolean |
+| [isArousalOrgasm](#isarousalorgasm-void) | Condition | PC/NPC | Arousal | Is arousal at or above the "orgasm" threshold? | None  | Boolean |
+| [reduceArousalTiny](#reducearousaltiny-void) | Modify | PC/NPC | Arousal | Very small decrease | None  | Void |
+| [reduceArousalSmall](#reducearousalsmall-void) | Modify | PC/NPC | Arousal | Small decrease | None  | Void |
+| [reduceArousalMedium](#reducearousalmedium-void) | Modify | PC/NPC | Arousal | Moderate decrease | None  | Void |
+| [reduceArousalLarge](#reducearousallarge-void) | Modify | PC/NPC | Arousal | Large decrease | None  | Void |
+| [reduceArousalHuge](#reducearousalhuge-void) | Modify | PC/NPC | Arousal | Very large decrease | None  | Void |
+| [setArousalDiscomfort](#setarousaldiscomfort-void) | Modify | PC/NPC | Arousal | Sets arousal level to lowest "discomfort" level | None  | Void |
+| [setArousalComfort](#setarousalcomfort-void) | Modify | PC/NPC | Arousal | Sets arousal level to the "comfort" threshold | None  | Void |
+| [setArousalEnjoy](#setarousalenjoy-void) | Modify | PC/NPC | Arousal | Sets arousal level to the "enjoy" threshold | None  | Void |
+| [setArousalClose](#setarousalclose-void) | Modify |  PC/NPC | Arousal | Sets arousal level to the "close" threshold | None  | Void |
+| [setArousalOrgasm](#setarousalorgasm-void) | Modify | PC/NPC | Arousal | Sets arousal level to the "orgasm" threshold | None  | Void |
+
 ----
 #  Character
 
@@ -114,20 +142,9 @@ Arousal strongly affects *willpower* tests. It's relevant in some text as well: 
   $f.addArousalSmall()
 #end
 ```
-**Function Index**
-*test*
-| Function | Scope | Mechanic/Item | Change | Notes |
-| :------- | :---- | :------------ | :----- | :---- |
-| [addArousalHuge](#addarousalhuge-void) | PC/NPC | Arousal | Very large increase |  |
-| [addArousalLarge](#addarousallarge-void) | PC/NPC | Arousal | Large increase |  |
-| [addArousalMedium](#addarousalmedium-void) | PC/NPC | Arousal | Moderate increase |  |
-| [addArousalSmall](#addarousalsmall-void) | PC/NPC | Arousal | Small increase |  |
-| [addArousalTiny](#addarousaltiny-void) | PC/NPC | Arousal | Very small Increase |  |
-| [reduceArousalHuge](#reducearousalhuge-void) |PC/NPC | Arousal | Very large decrease |  |
-| [reduceArousalLarge](#reducearousallarge-void) |PC/NPC | Arousal | Large decrease |  |
-| [reduceArousalMedium](#reducearousalmedium-void) |PC/NPC | Arousal | Moderate decrease |  |
-| [reduceArousalSmall](#reducearousalsmall-void) |PC/NPC | Arousal | Small decrease |  |
-| [reduceArousalTiny](#reducearousaltiny-void) |PC/NPC | Arousal | Very small decrease |  |
+
+
+
 
 #### addArousalHuge(): void
 
@@ -440,6 +457,8 @@ Returns the character's skin colour, lowercase with no preceding or following sp
 **Example:** `pale`
 
 ## Conditions
+
+
 
 ### Arousal
 
@@ -3662,6 +3681,6 @@ Returns `true` if the "allow anal" game option has been set.
 - Check this before writing any anal content.
 
 ----
-draft 2023-10-27 12:50 GMT-7
+draft 2023-10-27 14:13 GMT-7
 
 
