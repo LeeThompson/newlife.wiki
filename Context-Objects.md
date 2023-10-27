@@ -158,7 +158,7 @@ Provides a very small increase to the character's arousal level.
 
 #### reduceArousalHuge(): void
 
-Opposite of `addArousalHuge`.
+Opposite of `[addArousalHuge](#addArousalHuge)`.
 
 **NOTES:**
 - Use for situations that "kill the mood".
