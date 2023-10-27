@@ -114,13 +114,27 @@ Arousal strongly affects *willpower* tests. It's relevant in some text as well: 
   $f.addArousalSmall()
 #end
 ```
-
+**Function Index**
+*test*
+| Function | Scope | Mechanic/Item | Change | Notes |
+| :------- | :---- | :------------ | :----- | :---- |
+| [addArousalHuge](#addarousalhuge-void) | PC/NPC | Arousal | Very large increase |  |
+| [addArousalLarge](#addarousallarge-void) | PC/NPC | Arousal | Large increase |  |
+| [addArousalMedium](#addarousalmedium-void) | PC/NPC | Arousal | Moderate increase |  |
+| [addArousalSmall](#addarousalsmall-void) | PC/NPC | Arousal | Small increase |  |
+| [addArousalTiny](#addarousaltiny-void) | PC/NPC | Arousal | Very small Increase |  |
+| [reduceArousalHuge](#reducearousalhuge-void) |PC/NPC | Arousal | Very large decrease |  |
+| [reduceArousalLarge](#reducearousallarge-void) |PC/NPC | Arousal | Large decrease |  |
+| [reduceArousalMedium](#reducearousalmedium-void) |PC/NPC | Arousal | Moderate decrease |  |
+| [reduceArousalSmall](#reducearousalsmall-void) |PC/NPC | Arousal | Small decrease |  |
+| [reduceArousalTiny](#reducearousaltiny-void) |PC/NPC | Arousal | Very small decrease |  |
 
 #### addArousalHuge(): void
 
 Provides a very large increase to arousal.
 
 **NOTES:**
+- Opposite of [reduceArousalHuge](#reducearousalhuge-void).
 - Use this only if something is supposed to be exceptionally arousing or if your scene wants to summarise an extended makeout in one action.
 
 #### addArousalLarge(): void
@@ -128,6 +142,7 @@ Provides a very large increase to arousal.
 Provides a significant increase to arousal.
 
 **NOTES:**
+- Opposite of [reduceArousalLarge](#reducearousallarge-void).
 - Appropriate only for things that are major turn-ons for the character.
 
 #### addArousalMedium(): void
@@ -135,6 +150,7 @@ Provides a significant increase to arousal.
 Provides a moderate increase to arousal. 
 
 **NOTES:**
+- Opposite of [reduceArousalMedium](#reducearousalmedium-void).
 - Use this for very sexual actions that the character enjoys
 
 #### addArousalSmall(): void
@@ -142,6 +158,7 @@ Provides a moderate increase to arousal.
 Provides a small increase to the character's arousal level.
 
 **NOTES:**
+- Opposite of [reduceArousalSmall](#reducearousalsmall-void).
 - This is twice the amount of "Tiny".
 - Use this for actions that are sexual but not massively so, such as light groping and so on.
 - You can also use it instead of Medium for sexual actions that the character doesn't especially enjoy, although if s/he *really* isn't into them then you can reduce arousal instead.
@@ -151,48 +168,54 @@ Provides a small increase to the character's arousal level.
 Provides a very small increase to the character's arousal level.
 
 **NOTES:**
+- Opposite of [reduceArousalTiny](#reducearousaltiny-void).
 - Use this when something turns them on but not to a great extent, or as an additional bonus for having a relevant preference trait.
 
-**EXAMPLES**
+**Example:**
 - A character with the `OVERACTIVE_IMAGINATION` trait could get a tiny or small arousal boost when her partner says something sexual in addition to a small boost that applies to all characters.
 
 #### reduceArousalHuge(): void
 
-Opposite of [addArousalHuge](#addarousalhuge-void).
+Provides a very large decrease to arousal.
 
 **NOTES:**
+- Opposite of [addArousalHuge](#addarousalhuge-void).
 - Use for situations that "kill the mood".
 
 #### reduceArousalLarge(): void
 
-Opposite of `addArousalLarge`.
+Provides a significant decrease to arousal.
 
 **NOTES:**
+- Opposite of [addArousalLarge](#addarousallarge-void).
 - Use for when a character does something significantly against their partner's preference trait.
 
 **Example:** The PC putting a condom on a man who hates them.
 
 #### reduceArousalMedium(): void
 
-Opposite of `addArousalMedium`. 
+Provides a moderate decrease to arousal. 
 
 **NOTES:**
+- Opposite of [addArousalMedium](#addarousalmedium-void).
 - Use when a character does something against their partner's preference trait.
 
 #### reduceArousalSmall(): void
 
-Opposite of `addArousalSmall`. 
+Provides a small increase to the character's decrease level.
 
 **NOTES:**
+- Opposite of [addArousalSmall](#addarousalsmall-void).
 - Provides a minor reduction, suitable for when a character does something that directly opposes their partner's preference trait but not in an especially important way.
 
 **Example:** The PC talks about how she loves oral when her partner doesn't like it.
 
 #### reduceArousalTiny(): void
 
-Opposite of `addArousalTiny`. 
+Provides a very small increase to the character's decrease level.
 
 **NOTES:**
+- Opposite of [addArousalTiny](#addarousaltiny-void).
 - Use for especially minor arousal-reducing actions.
 
 #### setArousalDiscomfort(): void
@@ -3640,4 +3663,5 @@ Returns `true` if the "allow anal" game option has been set.
 
 ----
 draft 2023-10-27 12:50 GMT-7
+
 
