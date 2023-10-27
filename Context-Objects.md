@@ -1,3 +1,11 @@
+# Wiki conversion notes
+1. A few items need some researching
+2. The location of the function table is not final, as such as the "about the document" section does not yet mention it.
+3. Each section needs function tables created 
+4. Each function reference needs a link
+5. Each function needs it's own text without the "see below" type of reference from the ebook version since this is more of a reference guide approach
+
+----
 # Outline
 
 Newlife is written in [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) and uses [Velocity](https://velocity.apache.org) for scripting purposes.  [YAML](https://en.wikipedia.org/wiki/YAML) is used to describe Velocity scene files to the game engine.
@@ -3681,6 +3689,6 @@ Returns `true` if the "allow anal" game option has been set.
 - Check this before writing any anal content.
 
 ----
-draft 2023-10-27 14:13 GMT-7
+draft 2023-10-27 14:18 GMT-7
 
 
