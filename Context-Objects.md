@@ -124,7 +124,7 @@ Arousal strongly affects *willpower* tests. It's relevant in some text as well: 
 
 **Code Examples:*
 
-```
+```Velocity
 #if(!$f.arousalEnjoy)
   $f.addArousalSmall()##
 #end
@@ -133,7 +133,7 @@ Arousal strongly affects *willpower* tests. It's relevant in some text as well: 
 #end
 ```
 
-```
+```Velocity 
 #if($scene.percent($fChance))
   $f.addArousalLarge()
 #elseif($scene.percent($fChance))
