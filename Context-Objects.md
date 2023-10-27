@@ -35,14 +35,14 @@ Velocity also uses the above types and also uses lists (single dimension arrays)
 
 | Context | Description | Notes |
 | ------- | ----------- | ----- |
-| `$scene` | Scene Context | |
+| `$scene` | Scene context | |
 | `$gd` | Global game data context | |
 
 
 | Object | Description | Notes |
 | ------- | ----------- | ----- |
-| `$w` | Player character | |
-| `$npc` | NPC action character | |
+| `$w` | Player character or "PC" | Sometimes referred to as a "MC" (main character). |
+| `$npc` | Non-player character or "NPC" | |
 
 
 ## Document Organization
@@ -55,7 +55,7 @@ This document is divided into sections:
 
 ### Actions
 
-Actions are methods that make changes. 
+Actions are methods that make changes or initiate an activity. 
 
 ### Text Getters 
 
@@ -68,11 +68,9 @@ Condition methods retrieve booleans, enum string values, other objects or genera
 ----
 #  Character
 
-Character methods are available on all character objects: both the player and NPCs.
+Character methods are available on all character objects: player, maleNPCs and femaleNPCs.
 
 ## Actions
-
-Actions are methods that make changes. 
 
 ### Arousal modifiers
 
@@ -95,6 +93,28 @@ Arousal strongly affects *willpower* tests. It's relevant in some text as well: 
 - `$npc.addArousalLarge()`
 - `$w.setArousalDiscomfort()`
 - `$npc.reduceArousalLarge()`
+
+**Code Examples:*
+
+```
+#if(!$f.arousalEnjoy)
+  $f.addArousalSmall()##
+#end
+#if(!$m.arousalEnjoy)
+  $m.addArousalSmall()##
+#end
+```
+
+```
+#if($scene.percent($fChance))
+  $f.addArousalLarge()
+#elseif($scene.percent($fChance))
+  $f.addArousalMedium()
+#else
+  $f.addArousalSmall()
+#end
+```
+
 
 #### addArousalHuge(): void
 
@@ -248,6 +268,16 @@ These methods allow you to set string or integer flags for any character. These 
 
 Adds the specified key-value pairing to the map for this character, overriding any existing values for the key.
 
+**Code Example:**
+```
+#if($scene.percent(75))##
+	She agrees to that.
+	$scene.addFlag("SOPHISTICATED_SALES_NO_SEX")##
+#else
+	But she tells you she can't make any promises.
+#end
+```
+
 #### getFlag(String key): String
 
 Returns the value associated with this key, or `null` if no such key exists in the character's map.
@@ -272,11 +302,14 @@ Returns `true` if the specified key exists in the map.
 
 #### getInt(String key): int
 
-Returns the integer value associated with this key. This method will return `0` if no integer value has been stored using the key.
+Returns the integer value associated with this key. 
+
+**NOTES:**
+- This method will return `0` if no integer value has been stored using the key.
 
 #### setInt(String key, int value): void
 
-Stores the specified integer value using the provided key, overwriting any existing values.
+Stores the specified integer value using the provided key, *overwriting* any existing values.
 
 #### addToInt(String key, int amount): void
 
@@ -385,18 +418,13 @@ Returns the character's skin colour, lowercase with no preceding or following sp
 
 ## Conditions
 
-Condition methods retrieve booleans, enum string values, other objects or generally any output that shouldn't be shown directly to the player but is intended to be checked in if statements.
-
 ### Arousal
 
-Arousal is stored for all characters, internally, as a number. However, for writing it should be checked against five general categories: discomfort, comfort, enjoy, close, orgasm.
+Arousal is stored for all characters, internally, as a number. 
 
-The methods below will return `true` if the character's arousal is *higher* than that particular threshold. This includes higher levels. 
+The methods to check arousal levels will return `true` if the character's arousal meets *or exceeds* that particular threshold. For instance if the character's arousal is in the `CLOSE` category then `isArousalEnjoy` would return `true`, as would `isArousalClose`, but `isArousalOrgasm` would return `false`.
 
-For instance if the character's arousal is in the `CLOSE` category then
-`isArousalEnjoy` would return `true`, as would `isArousalClose`, but `isArousalOrgasm` would return `false`.
-
-The categories:
+For writing, *arousal* should be checked against five general categories: discomfort, comfort, enjoy, close, orgasm.
 
 | Type | Description | Notes |
 | ---- | ----------- | ----- |
@@ -406,8 +434,7 @@ The categories:
 | Close | The character is getting close to orgasm. | This should often affect descriptions for characters of both sexes. |
 | Orgasm | Orgasm | Scenes that allow a character to orgasm should check every turn and trigger appropriate orgasm actions when a character's arousal exceeds this threshold. | 
 
-#### Developer Notes
-
+**DEVELOPER NOTES:**
 - Discomfort is largely ignored (for now) for male characters who are simplified as being always ready for sex. I may change this in the future so they aren't erect until comfort level. 
 - Orgasm will likely be refined  in the future by exposing standard methods in custom scenes. 
 - For a writer's first efforts I recommend avoiding the complex turn-based sex & makeout scenes that need to do full orgasm handling.
@@ -424,17 +451,29 @@ The categories:
 
 ### getAge(): String
 
-Returns the characters age as an enum String. See the enum reference for possible values. Note that these are `CAPITALISED` and *may* contain underscores so they are *not* suitable for direct insertion into text shown to the player.
+Returns the character's age as an enum String. 
+
+**NOTES:**
+- See the enum reference for possible values.
+- Note that these are `CAPITALISED` and *may* contain underscores so they are *not* suitable for direct insertion into text shown to the player.
 
 ### getId(): String
 
 Returns the ID that this character is known as in this scene.
 
+**Examples:** `jerk`, `m`, `f`, `gf`, `bf`
+
 ### isOlderThan(String age): boolean
 
-Returns `true` if the character is older than the age parameter. This parameter must be a valid Age enum string (see the enum reference for a list). The character must be strictly older for this to return `true`. 
+Returns `true` if the character is older than the age parameter. 
 
-For instance if they're in their thirties then `isOlderThan("THIRTIES")` will return `false` but `isOlderThan("TWENTIES")` will return `true`.
+**NOTES:**
+- This parameter *must* be a *valid* Age enum string.
+- See the enum reference for valid Age enum values.
+- The character must be strictly older for this to return `true`. 
+
+**Example:**
+If the character is in their thirties then `isOlderThan("THIRTIES")` will return `false` but `isOlderThan("TWENTIES")` will return `true`.
 
 ### isNaked(): boolean
 
@@ -450,7 +489,10 @@ Returns `true` if the character counts as drunk or higher.
 
 ### isVeryDrunk(): boolean
 
-Returns `true` if the character is very drunk. At this level they may need alternative paths where they slur their words, fall over, say something they shouldn't or generally make other 'boozy' mistakes.
+Returns `true` if the character is very drunk.
+
+**NOTES:**
+- At this level they may need alternative paths where they slur their words, fall over, say something they shouldn't or generally make other 'boozy' mistakes.
 
 ### isMaxDrunk(): boolean
 
@@ -519,7 +561,7 @@ Returns `true` if the character's hair can fall into their face.
 
 These methods are available on the PC object. This has a context id of `w`, a holdover from the very first days of Newlife when it was just one scene with a man (or `m` for quickness of typing) and a woman (the `w` who would become the player-character).
 
-The player-character is *always* present in custom scenes and there is only ever one of them.
+The player-character (PC) is *always* present in custom scenes and there is only ever one of them.
 
 ## Actions
 
@@ -527,15 +569,15 @@ The player-character is *always* present in custom scenes and there is only ever
 
 Enjoyment is a system used to track how much a character is enjoying themselves or another's company. This is then converted to relationship modifiers and stress reduction at the end of the scene-chain. This has nothing to do with the 'enjoy' arousal-level.
 
-The below methods increase Enjoy without an associated NPC. This means that they'll principally affect stress levels.
+Enjoyment should be increased when the PC does something that makes her happy. 
 
-Enjoy should be increased when the PC does something that makes her happy. It's also possible to modify stress directly in these cases: as a rule of thumb I'd use enjoy if something is pleasurable, enjoyable or boring (for negative changes) and change stress directly if something's relaxing or stressful.
-
-You don't need to add enjoy when the player drinks unless the experience is enjoyable for more than just the alcohol content: alcohol also has an effect on stress. Similarly, orgasming provides a large increase to the player's enjoyment.
-
-If the player's enjoyment is due to an NPC, then use the appropriate methods on the NPC object to change the player's stress levels while setting them as the cause. This will usually be more appropriate than using the NoNpc methods in most scenes. The primary use of enjoyment is when a character takes an action that meets or opposes their partner's sexual preferences: the NPC methods should always be used in this case as enjoyment affects relationships.
-
-Be careful about increasing enjoy in repeatable methods, especially if you scene lets the player loop through them many times: I want players to play the game as they feel their character would behave rather than grinding a certain action because of its game effects.
+**NOTES:**
+- NoNpc methods principally affect stress levels.
+- If the PC's enjoyment is due to an NPC, then use the appropriate methods on the NPC object to change the player's stress levels while setting them as the cause. This will usually be more appropriate than using the NoNpc methods in most scenes. The primary use of enjoyment is when a character takes an action that meets or opposes their partner's sexual preferences: the NPC methods should always be used in this case as enjoyment affects relationships.
+- You do not need to add enjoyment when the PC drinks unless the experience is enjoyable for more than just the alcohol content (please note that alcohol also influences stress).
+- You do not need to add enjoyment when the PC has an orgasm (an orgasm already provides a large increase to the PC's enjoyment).
+- Use caution when increasing enjoyment in repeatable scene actions, especially if you scene lets the player loop through them many times: I want players to play the game as they feel their character would behave rather than grinding a certain action because of its game effects.
+- It's also possible to modify stress directly in these cases: as a rule of thumb I'd use enjoy if something is pleasurable, enjoyable or boring (for negative changes) and change stress directly if something's relaxing or stressful.
 
 #### addEnjoyTinyNoNpc(): void
 
@@ -609,12 +651,23 @@ Also see the Character `fixClothing()` and `stripNaked()` methods which remove o
 
 Valid clothes types are: `CASUAL`, `GOING_OUT`, `BUSINESS`, `ATHLETIC`, `NIGHTWEAR`, `SEXY_NIGHTWEAR`, `FORMAL`, `WEDDING`.
 
+**Clothing Status Types:**
+| Enum | Description | Notes |
+| ---- | ----------- | ----- |
+| `WORN` | The clothing item is being worn as intended. | |
+| `DISHEVELED` | Generally set after the character is groped.  | *Not applicable for legwear.*  It has little in the way of gameplay effect but modifies her description. Disheveled clothing still covers whatever it was supposed to cover. |
+| `EXPOSED` | The clothing has been moved aside. | *Not applicable for legwear.*  The exact description of how depends on the clothing item) and no longer covers whatever it was meant to cover. |
+| `OFF` | The clothing slot is empty. | The outfit has no clothing for it or because the clothing has been removed completely. |
+
+**NOTES:**
+- `DISHEVELED` is spelt with one "l", which is the US-English spelling. Using the "dishevelled" spelling will result in an error.
+
 **WARNING:** Be careful about setting clothing statuses. 
 If an outfit did not include, say, a bra but you call `setBraStatus("WORN")` then they'll be described as wearing a "braless" and descriptive text will get muddled indeed. As a rule of thumb it's fine to *un*dress a character, but it's safest to use `fixClothing` if you need to put clothes back on.
 
 #### hasOtherOutfitOfType(ClothesType type,): boolean
 
-Returns `true` if the PC has an outfit of the specified type in her wardrobe, not counting the one she's currently wearing. 
+Returns `true` if the PC has an outfit of the specified type in her wardrobe, *not* including the one she's currently wearing. 
 
 **NOTES:**
 - To change outfits, use a transition to the outfit change scene (see yml guide for information on scene transitions).
@@ -830,12 +883,11 @@ Clothing can be seen as "sexy", "elegant", "casual" or "cute".
 - It is *not* possible for the PC's outfit to be both cute *and* sexy at the same time.
 - It is *not* possible for the PC's outfit to be both elegant *and* casual at the same time.
 
-
 **Clothing Status Types:**
 | Enum | Description | Notes |
 | ---- | ----------- | ----- |
 | `WORN` | The clothing item is being worn as intended. | |
-| `DISHEVELED` | Generally set after the PC gets groped.  | *Not applicable for legwear.*  It has little in the way of gameplay effect but modifies her description. Disheveled clothing still covers whatever it was supposed to cover. |
+| `DISHEVELED` | Generally set after the character is groped.  | *Not applicable for legwear.*  It has little in the way of gameplay effect but modifies her description. Disheveled clothing still covers whatever it was supposed to cover. |
 | `EXPOSED` | The clothing has been moved aside. | *Not applicable for legwear.*  The exact description of how depends on the clothing item) and no longer covers whatever it was meant to cover. |
 | `OFF` | The clothing slot is empty. | The outfit has no clothing for it or because the clothing has been removed completely. |
 
@@ -933,7 +985,7 @@ Returns `true` if the PC's outfit is noticeably cute.
 - Undressing the player does *not* affect their underlying outfit stats and will *not* change what this method returns.
 - It's possible for the PC's outfit to be *neither* especially cute nor especially sexy.
 - It is *not* possible for the PC's outfit to be both cute *and* sexy at the same time.
-- "Cute" requires >= 5 as of Newlife 0.4.30, but the exact internal numbers may change in the future.
+- "Cute" requires >= 5 (as of Newlife 0.4.30)) but the exact internal numbers may change in the future.
 
 #### isOutfitSexy(): boolean
 
@@ -964,13 +1016,18 @@ Similar to `getOutfitCute` but tracks Casualness.
 
 #### isAnxious(): boolean
 
-Returns true if the `PC` has anxiety greater than zero. On rare occasions it's worth restricting certain stressful/high-pressure actions in this case, as an additional penalty to having anxiety. For example, breaking up with her partner unless her personality means this is something she'd enjoy (e.g. bitchy).
+Returns `true` if the PC's anxiety is greater than zero. 
+
+**NOTES:**
+- On rare occasions it's worth restricting certain stressful/high-pressure actions in this case, as an additional penalty to having anxiety. For example, breaking up with her partner unless her personality means this is something she'd enjoy (e.g. bitchy).
 
 #### isHighStress(): boolean
 
 Returns `true` if the PC's stress level is over the 'high' threshold.
 
-This can be used to restrict actions that imply the PC is especially calm, or to have her make bad decisions like losing her temper and snapping at someone due to stress. It can also gate content where other characters try to comfort her or calm her down.
+**NOTES:**
+- This can be used to restrict actions that imply the PC is especially calm, or to have her make bad decisions like losing her temper and snapping at someone due to stress.
+- This can be used to gate content where other characters try to comfort her or calm her down.
 
 #### isExtremeStress(): boolean
 
@@ -1139,6 +1196,9 @@ Returns `true` if the PC has at least one child.
 
 Returns a collection of Baby objects which may be empty but will not be null.
 
+**NOTES:**
+- See the "Baby" section for more details.
+
 #### isOnPill(): boolean
 
 Returns `true` if the PC is on the contraceptive pill.
@@ -1161,7 +1221,7 @@ Returns `true` if this counts as a 'safe day' when the PC is unlikely to get pre
 - Many days will be neither risky nor safe, so your writing shouldn't assume those are the only options.
 - When writing safe/risky text it's usually best to have further checks before these two methods.
 
-**DEVELOPER TIP:**
+**DEVELOPER TIPS:**
 Typically I'd write an if-else statement with the following checks each with their own text:
 1. Is the PC knowingly pregnant already?
 2. Is she on the pill?
@@ -1263,15 +1323,11 @@ In some cases they modify the relationship between the pc and that NPC, or trigg
 
 ### Enjoyment:
 
-These methods modify enjoyment for the PC.
+These methods modify enjoyment for the specified NPC.
 
-Enjoyment has some overlap with direct relationship facet increases. As a rule of thumb enjoyment should be used when a character meets another's sexual preferences whereas liking and/or love should be increased if they do something to make the other person like them more.
+Enjoyment is a system used to track how much a character is enjoying themselves or another's company. This is then converted to relationship modifiers and stress reduction at the end of the scene-chain. This has nothing to do with the 'enjoy' arousal-level.
 
-If you aren't changing arousal then that's often a sign that direct relationship modifiers are more appropriate.
-
-See the player-character enjoyment section for some more discussion on how enjoyment works.
-
-There are two types of methods: methods that increase enjoyment for the NPC and others that increase enjoyment for the PC with the NPC flagged as the cause.
+Enjoyment should be increased when the NPC does something that makes them happy. 
 
 **USAGE:**
 
@@ -1283,11 +1339,11 @@ Often this will be combined with a larger arousal benefit. Enjoyment reduction c
 - Typically **enjoyment** should be increased when one character does something to meet another's sexual preferences. It shouldn't be applied for every erotic action: use arousal for that.
 
 **Examples:**
-- An NPC talks dirty to a PC with the OVERACTIVE_IMAGINATION trait.
-- The PC puts a condom on an NPC with the CONSCIENTIOUS trait.
-- The PC acts in a cute/innocent way towards an NPC with the LIKES_CUTE trait.
+- An NPC talks dirty to a PC with the `OVERACTIVE_IMAGINATION` trait.
+- The PC puts a condom on an NPC with the `CONSCIENTIOUS` trait.
+- The PC acts in a cute/innocent way towards an NPC with the `LIKES_CUTE` trait.
 - The PC initiates or encourages sexual activity when the NPC is horny and fancies her.
-- The PC does something romantic towards an NPC with a romantic personality and a love status of SOME or higher. Or, the other way around with a PC who has the romantic trait.
+- The PC does something romantic towards an NPC with a romantic personality and a *love* status of `SOME` or higher. Or, the other way around with a PC who has the romantic trait.
 
 
 #### addEnjoyTiny(): void
@@ -1451,8 +1507,6 @@ Smaller modifiers have a total cap across the scene-chain to stop extreme change
 
 #### reduceNpcLikingGigantic(): void
 
-#### 
-
 #### reduceNpcLoveTiny(): void
 
 #### reduceNpcLoveSmall(): void
@@ -1469,8 +1523,6 @@ Smaller modifiers have a total cap across the scene-chain to stop extreme change
 
 #### reduceNpcLoveGigantic(): void
 
-#### 
-
 #### reduceWLikingTiny(): void
 
 #### reduceWLikingSmall(): void
@@ -1486,8 +1538,6 @@ Smaller modifiers have a total cap across the scene-chain to stop extreme change
 #### reduceWLikingMassive(): void
 
 #### reduceWLikingGigantic(): void
-
-#### 
 
 #### reduceWLoveTiny(): void
 
@@ -1539,6 +1589,7 @@ Adds the specified trait to the NPC.
 Adds a relationship flag to the NPC. 
 
 **NOTES:**
+- Also see `removeRelationshipFlag`
 - This has considerable overlap with NPC traits, as is discussed in the `hasRelationshipFlag` method description.
 - You can add a relationship flag to represent some persistent change in the characters' relationship: use the testing flag as a placeholder and make sure to include a comment with the actual value you want this to be replaced with when your scene is integrated in the game.
 - Relationship flags do *not* appear in the character browser. For that you need to use an NPC trait.
@@ -1551,7 +1602,7 @@ Sets the specified sexual activity as having taken place, which may count as che
 - If your scene is a sub-scene then you should check for the scene flag `NOT_CHEATING` (case sensitive). This can also be set before calling transition to a makeout or other existing Newlife scene, and will stop it from counting any sexual content as being cheating. This should be done if the PC's actions are with the knowledge & consent of her partner.
 - Additionally, it shouldn't count as cheating if something happens that the PC hasn't welcomed or initiated â€“ for example if a guy just walks up and grabs her tits. However, if she's been flirting with him first then it should anger her SO and therefore should count as cheating.
 - This method should be called when the PC engages in any relevant SexualActivity with an NPC.
-- `ANAL` is *not* a valid call for female NPCs, and will cause an error if used as the activity parameter with them.
+- Currently `ANAL` is *not* a valid call for female NPCs, and will cause an error if used as the activity parameter with them.  
 - Calling this method with "SEX" as the activity will also set the PC to no longer be a virgin (or lesbian virgin as appropriate) if she was one before.
 
 #### causePlayerOrgasm(): void
@@ -1581,6 +1632,7 @@ As such, the general rule is *one* orgasm per male NPC per scene chain. Exceptio
 
 If the PC is involved consider the `haveOrgasmFromPc` method which does the same as this one but also adds *enjoyment* based on their *attraction* to the PC.
 
+
 #### haveOrgasmFromPc(): void
 
 Like the `haveOrgasm` method in the NPC superclass but also gives the NPC a boost in *enjoyment* based on their *attraction* to the PC.
@@ -1590,13 +1642,15 @@ Like the `haveOrgasm` method in the NPC superclass but also gives the NPC a boos
 Informs the NPC that the PC is a virgin. 
 
 **NOTES:**
+- Also see `informNotVirgin`
 - This should only be called if she actually is one.
 
 #### informNotVirgin(): void
 
-Informs the Npc that the PC is not a virgin.
+Informs the NPC that the PC is not a virgin.
 
 **NOTES:**
+- Also see `informVirgin`
 - Should not be called if she is, although NPCs do start off assuming the PC isn't one.
 
 #### removeRelationshipFlag(String flag): void
@@ -1604,6 +1658,7 @@ Informs the Npc that the PC is not a virgin.
 Removes the specified relationship flag.
 
 **NOTES:**
+- Also see `addRelationshipFlag`
 - If the flag is not set, this method will have no effect.
 - If the flag is not set and this is called will *not* throw an error, so you don't need to first check that the flag is set before calling this.
 
@@ -1684,7 +1739,7 @@ Increases the PC's knowledge by the supplied amount up to the cap set in the sec
 
 #### removeTrait(String): void
 
-Removes the Trait defined by the input parameter, which *must* be a *valid* NPC trait. 
+Removes the trait defined by the input parameter, which *must* be a *valid* NPC trait. 
 
 **NOTES:**
 - Does nothing if the NPC doesn't have the trait.
@@ -1711,9 +1766,9 @@ Sets the NPC as un-contactable.
 Sets the PC's behaviour towards this NPC to the behaviour matching the parameter, which *must* be a *valid* behaviour.
 
 **NOTES:**
-- see the enum reference for the list of behaviours.
-- Note that PC behaviours are not the same as NPC ones and use a different enum.
-- It will usually be best to let the player choose a behaviour instead of directly setting it yourself â€“ see the YAML guide on how to access the behaviour-choice methods.
+- See the enum reference for the list of behaviours.
+- Note that PC behaviours are *not* the same as NPC ones and use a different enum.
+- It will usually be best to let the player choose a behaviour instead of directly setting it yourself (*see the YAML guide on how to access the behaviour-choice methods*).
 
 #### clearCheating(): void
 
@@ -1799,8 +1854,8 @@ Returns "his" for male NPCs and "hers" for female ones.
 
 ### Relationship facets
 
-The PC has a relationship with each NPC consisting of 3 bi-directional facets: *Liking*, *Love* and *Attraction*. 
-The methods are separated into NPC and PC ("W") sections.
+The PC has a relationship with each NPC consisting of three bi-directional facets: *Liking*, *Love* and *Attraction*. 
+The methods are separated into NPC and PC ("`W`") sections.
 
 **NOTES:**
 - Attraction is handled separately in `MaleNpc` because lesbian content isn't broadly implemented in Newlife.
@@ -2187,6 +2242,17 @@ Be careful about setting clothing statuses. If an outfit did not include, say, a
 be described as wearing a "braless" and descriptive text will get muddled indeed. As a rule of thumb it's fine to *un*dress a character, 
 but it's safest to use `fixClothing` if you need to put clothes back on.
 
+**Clothing Status Types:**
+| Enum | Description | Notes |
+| ---- | ----------- | ----- |
+| `WORN` | The clothing item is being worn as intended. | |
+| `DISHEVELED` | Generally set after the NPC gets groped.  | *Not applicable for legwear.*  It has little in the way of gameplay effect but modifies her description. Disheveled clothing still covers whatever it was supposed to cover. |
+| `EXPOSED` | The clothing has been moved aside. | *Not applicable for legwear.*  The exact description of how depends on the clothing item) and no longer covers whatever it was meant to cover. |
+| `OFF` | The clothing slot is empty. | The outfit has no clothing for it or because the clothing has been removed completely. |
+
+**NOTES:**
+- `DISHEVELED` is spelt with one "l", which is the US-English spelling. Using the "dishevelled" spelling will result in an error.
+
 #### putOnLegwear(): void
 
 Sets the character's legwear to `WORN`.
@@ -2225,7 +2291,6 @@ Like `stripNaked` but will not remove any worn legwear.
 #### haveSexWith(ContextMaleNpc): void
 
 Sets the character's virginity to `false`. 
-
 
 **DEVELOPER'S NOTES:**
 The male NPC parameter is not actually used in the current version but it's there for potential future-proofing.
@@ -2321,7 +2386,7 @@ Returns a string describing the NPC's breasts.
 **NOTES:**
 - String is lowercase with no preceding or trailing spaces.
 - See the enum section on Breasts for the descriptions of each breast-size.
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 **Example:** `full breasts`.
 
@@ -2330,7 +2395,7 @@ Returns a string describing the NPC's breasts.
 Returns a short phrase describing the NPC's stomach. 
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 **Example:** `heavily pregnant belly`
 
@@ -2341,19 +2406,17 @@ Returns either `girl` or `woman`.   It will return "girl" if the NPC's age categ
 **NOTES:**
 - Be careful when writing adjectives preceding this method call. In particular "young woman" has a very different meaning to "young girl"!
 - This method therefore won't fit every sentence, and sometimes it'll be better to just write out your own logic.
-- Identical to the player-character's method of the same name.
-
+- Identical to the PC's method of the same name.
 
 ## Condition methods
 
 ### Clothing conditions & getters
 
-
 **Clothing Status Types:**
 | Enum | Description | Notes |
 | ---- | ----------- | ----- |
 | `WORN` | The clothing item is being worn as intended. | |
-| `DISHEVELED` | Generally set after the PC gets groped.  | *Not applicable for legwear.*  It has little in the way of gameplay effect but modifies her description. Disheveled clothing still covers whatever it was supposed to cover. |
+| `DISHEVELED` | Generally set after the NPC gets groped.  | *Not applicable for legwear.*  It has little in the way of gameplay effect but modifies her description. Disheveled clothing still covers whatever it was supposed to cover. |
 | `EXPOSED` | The clothing has been moved aside. | *Not applicable for legwear.*  The exact description of how depends on the clothing item) and no longer covers whatever it was meant to cover. |
 | `OFF` | The clothing slot is empty. | The outfit has no clothing for it or because the clothing has been removed completely. |
 
@@ -2367,7 +2430,7 @@ Returns the NPC's bra clothing item object.
 **NOTES:**
 - You should check `getBraStatus()` first to make sure that she's actually wearing one.
 - See the clothing condition methods for more information about this object type.
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### getBottom(): Lower Body Clothing
 
@@ -2376,7 +2439,7 @@ Returns the NPC's lower body clothing.
 **NOTES:**
 - You should check `getBottomStatus()` first to make sure that she's actually wearing some.
 - See the clothing condition methods for more information about this object type.
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### getTop(): Upper Body Clothing
 
@@ -2385,7 +2448,7 @@ Returns the NPC's upper-body clothing.
 **NOTES:**
 - You should check `getTopStatus()` first to make sure that she's actually wearing some.
 - See the clothing condition methods for more information about this object type.
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### getLegwear(): Legwear
 
@@ -2394,7 +2457,7 @@ Returns the NPC's legwear.
 **NOTES:**
 - You should check `isLegwearWorn()` first to make sure that she's actually wearing some.
 - See the clothing condition methods for more information about this object type.
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### getPanties(): ClothingItem
 
@@ -2403,42 +2466,42 @@ Returns the NPC's panties clothing item object.
 **NOTES:**
 - You should check `getPantiesStatus()` first to make sure that she's actually wearing some.
 - See the clothing condition methods for more information about this object type.
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### getBottomStatus(): String
 
 Returns the lower-body clothing status.
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### getBraStatus(): String
 
 Returns the bra clothing status. 
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### getPantiesStatus(): String
 
 Returns the panties clothing status.
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### getTopStatus(): String
 
 Returns the upper-body clothing status. 
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### isLegwearWorn(): boolean
 
 Returns `true` if the legwear status is `WORN`. Otherwise, it indicates that the legwear is `OFF` as the other two statuses are not available for legwear.
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### isPussyExposed(): boolean
 
@@ -2447,21 +2510,21 @@ Returns `true` if the NPC's pussy is exposed allowing her to be penetrated, touc
 **NOTES:**
 - This checks clothing statuses and the length of her lower-body clothing if it's a skirt. 
 - Typically you'd use this in your writing rather than checking bottom and panties statuses.
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### isBreastsExposed(): boolean
 
 Returns `true` if the NPC's breasts are uncovered.
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### isStomachExposed(): boolean
 
 Returns `true` if the PC's stomach is bare, either due to her top being `OFF` or `EXPOSED` or due to it having the `SHOWS_TUMMY` flag.
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### isClothesDisarrayed(): boolean
 
@@ -2469,14 +2532,14 @@ Returns `true` if *any* of the PC's outfit has been disarrayed in any way.
 
 **NOTES:**
 - If any item has a clothing status other than `WORN` or, in the case of clothing slots where the outfit has no clothing item, `OFF`.
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### isNakedExceptLegwear(): boolean
 
 Returns `true` if the character is completely naked *or* if she's only wearing legwear.
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 ### Other condition methods
 
@@ -2494,7 +2557,7 @@ Returns the NPC's breast size as a string enum.
 
 **NOTES:**
 - This isn't suitable to be inserted into text shown to the player, use `getBreastsDesc` for that. See the enum reference for possible values.
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 
 #### getCharType(): String
@@ -2502,14 +2565,14 @@ Returns the NPC's breast size as a string enum.
 Returns the NPC's character type. 
 
 **FEMALE NPC CHARACTER TYPES:**
-*See the enum guide for more details.*
-
 | Type | Description | Notes |
 | ---- | ----------- | ----- |
 | `PARTY_GIRL` |  Party-girls love drinking and having fun. |  |
 | `INNOCENT` | The stereotypical sweet & innocent character. | |
 | `SOPHISTICATED` | A sophisticated NPC is a confident woman. | | 
-|
+
+*See the enum guide for more details.*
+
 **NOTES:**
 - This is very important for female NPCs and will almost always need to be considered when writing for them unless your scene's specifically restricted to just one character type. See the enum reference for details.
 
@@ -2526,7 +2589,7 @@ Returns the NPC's figure as an enum string value.
 | `WOMANLY` | An hourglass body with pronounced feminine curves. | This one can be a bit tricky to write for as words like "curvy" are often used for "BBW" body-types. I tend to use "curvaceous" or "hourglass" instead. |
 
 **NOTES:**
-- Identical to the player-character's method of the same name.
+- Identical to the PC's method of the same name.
 
 #### isBreastsLargerThanPc(): boolean
 
@@ -2783,7 +2846,7 @@ Some NPCs will "agree" to pull-out but be lying, in particular impregnators alwa
 - The input boolean is whether this is a *strong* request.  Strong requests are more likely to be accepted. There are no non-strong pullout requests in the current version of the game: a strong request would be one like the existing "ask him to pull out" whereas a weak one would be where she just hints or implies that she'd prefer it.
 
 **DEVEOPER'S NOTE:**
-- Due to the complexity of these scenes they are very much not recommended for a writer's first scene.
+- Due to the complexity of these scenes they are very much *not* recommended for a writer's first scene.
 
 
 #### setJacketOpen(boolean): void
@@ -3350,12 +3413,13 @@ Sets the active male NPC, but does *not* change arousal values or scene flags.
 
 #### hideNpc(ContextNpc): void
 
-Hides the NPC, which means they won't be listed in the *Describe Characters* section.
+Hides the NPC.
 
 **NOTES:**
 - Also see `unHideNpc`
 - Also see `isNpcHidden`
 - Takes an NPC (of either gender) as an argument. 
+- Any hidden NPC will *not* appear if the player clicks the *Describe Characters* button.
 - You might use this if an NPC is needed in a scene but isn't present initially. In this case you can have them present but hidden and un-hide them when they show up.
 - You might use this if an NPC leaves: you can hide them so it'll seem to the player that they aren't present. (You'll also need to ensure any NPC action conditions are written so they can't take actions!)
 - You might use this if you need a 'reference' NPC who isn't present but whose stats you'll need to check. Such as if your scene involves the PC talking about her boyfriend with one of her friends then you could have the boyfriend as an NPC so you can check his stats but hide him so it won't seem like he's there.
@@ -3573,4 +3637,7 @@ Returns `true` if the "allow anal" game option has been set.
 
 **NOTES:**
 - Check this before writing any anal content.
+
+----
+draft 2023-10-27 12:50 GMT-7
 
