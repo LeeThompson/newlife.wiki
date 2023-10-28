@@ -1,4 +1,3 @@
-# Function Index
 
 | Function | Type | Scope | Mechanic/Item | Change | Parameters | Returns |
 | :------- | :--- | :---- | :------------ | :----- | :---- | :---- |
