@@ -1,2 +1,2 @@
 ----
-[[Home]] ⋅ [[Context Objects|Context-Objects]] ⋅
+[[Home]] ⋅ [[Context Objects|Context-Objects]] ⋅ [[Index]]
