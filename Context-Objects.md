@@ -4,6 +4,9 @@
 3. Each section needs function tables created 
 4. Each function reference needs a link
 5. Each function needs it's own text without the "see below" type of reference from the ebook version since this is more of a reference guide approach
+6. Enum references should be links (obviously the enum documentation needs to be done for that).
+7. Each function or set of functions needs real world code examples, these will be taken from "additional_scenes/official_content" if nothing is available; I'll write something.
+
 
 ----
 # Outline
@@ -101,6 +104,18 @@ Condition methods retrieve booleans, enum string values, other objects or genera
 | [setArousalClose](#setarousalclose-void) | Modify |  PC/NPC | Arousal | Sets arousal level to the "close" threshold | None  | Void |
 | [setArousalOrgasm](#setarousalorgasm-void) | Modify | PC/NPC | Arousal | Sets arousal level to the "orgasm" threshold | None  | Void |
 
+## Alcohol
+
+| Function | Type | Scope | Mechanic/Item | Change | Parameters | Returns |
+| :------- | :--- | :---- | :------------ | :----- | :---- | :---- |
+| [addAlcoholSmall](#addalcoholsmall-void) | Modify | PC/NPC | Alcohol | Small increase | None  | Void |
+| [addAlcoholMedium](#addalcoholmedium-void) | Modify | PC/NPC | Alcohol | Moderate increase | None  | Void |
+| [addAlcoholLarge](#addalcohollarge-void) | Modify | PC/NPC | Alcohol | Significant increase | None  | Void |
+| [clearAlcohol](#clearalcohol-void) | Modify | PC/NPC | Alcohol | Sets alcohol level to zero | None  | Void |
+| [reduceAlcoholSmall](#reducealcoholsmall-void) | Modify | PC/NPC | Alcohol | Small decrease | None  | Void |
+| [reduceAlcoholMedium](#reducealcoholmedium-void) | Modify | PC/NPC | Alcohol | Moderate decrease | None  | Void |
+| [reduceAlcoholLarge](#reducealcohollarge-void) | Modify | PC/NPC | Alcohol | Significant decrease | None  | Void |
+
 ----
 #  Character
 
@@ -130,7 +145,7 @@ Arousal strongly affects *willpower* tests. It's relevant in some text as well: 
 - `$w.setArousalDiscomfort()`
 - `$npc.reduceArousalLarge()`
 
-**Code Examples:*
+**Code Examples:**
 
 ```Velocity
 #if(!$f.arousalEnjoy)
@@ -275,29 +290,48 @@ Call the methods to increase alcohol when a character drinks booze.
 - It's rare you'll need to *reduce* alcohol. You could use this if they scene involves spending enough time without drinking for them to 'dry out'.
 - Use `clearAlcohol` for scenes that involve sleeping overnight or similar.
 
+
 #### addAlcoholLarge(): void
 
 Provides a significant increase to the character's alcohol level, equivalent to a strong drink.
+
+**NOTES:**
+- Opposite of [reduceAlcoholLarge](#reducealcohollarge-void).
 
 #### addAlcoholMedium(): void
 
 Provides a moderate increase to the character's alcohol level.
 
+**NOTES:**
+- Opposite of [reduceAlcoholMedium](#reducealcoholmedium-void).
+
 #### addAlcoholSmall(): void
 
-Provides a significant increase to the character's alcohol level, equivalent to a weak drink.
+Provides a small increase to the character's alcohol level, equivalent to a weak drink.
+
+**NOTES:**
+- Opposite of [reduceAlcoholSmall](#reducealcoholsmall-void).
 
 #### reduceAlcoholLarge(): void
 
 Reduces the character's alcohol level by a significant amount.
 
+**NOTES:**
+- Opposite of [addAlcoholLarge](#addalcohollarge-void).
+
 #### reduceAlcoholMedium(): void
 
 Reduces the character's alcohol level by a moderate amount.
 
+**NOTES:**
+- Opposite of [addAlcoholMedium](#addalcoholmedium-void).
+
 #### reduceAlcoholSmall(): void
 
 Reduces the character's alcohol level by a small amount.
+
+**NOTES:**
+- Opposite of [addAlcoholSmall](#addalcoholsmall-void).
 
 #### clearAlcohol(): void
 
@@ -317,7 +351,8 @@ These methods allow you to set string or integer flags for any character. These 
 Adds the specified key-value pairing to the map for this character, overriding any existing values for the key.
 
 **Code Example:**
-```
+
+```Velocity
 #if($scene.percent(75))##
 	She agrees to that.
 	$scene.addFlag("SOPHISTICATED_SALES_NO_SEX")##
@@ -348,6 +383,13 @@ Returns `true` if the specified key exists in the map.
 **NOTES:**
 - Integers are stored separately from string flags, so it will *not* recognise integer values stored using the `setInt` or `addToInt` methods.
 
+
+**Code Example:**
+```Velocity
+#set($canFlashBreasts = !$w.getTop().isAlsoLowerBody()     
+          || $w.getTop().hasFlag("LOWCUT")   
+          || $w.getTop().getTopType() == "HALTERTOP")##
+```          
 #### getInt(String key): int
 
 Returns the integer value associated with this key. 
@@ -503,6 +545,17 @@ For writing, *arousal* should be checked against five general categories: discom
 
 Returns the character's age as an enum String. 
 
+**Ages**:
+| ENUM | Scope | Description | Notes |
+| :--- | :---- | :---------- | :---- |
+| `LATE_TEENS` | PC/NPCs | 18 or 19 years-old | You mustn't use text to imply she's younger. |
+| `EARLY_TWENTIES` | PC/NPCs | 20 - 24 years-old | |
+| `TWENTIES` | PC/NPCs | Refers to late-twenties. 25-29 years-old | |
+| `THIRTIES` | PC/NPCs |  | |
+| `FORTIES` | NPCs |  | Male Only |
+| `FIFTIES` | NPCs |  | Male Only |
+| `OLD` | NPCs | Any character 60 or older. | Male Only |
+
 **NOTES:**
 - See the enum reference for possible values.
 - Note that these are `CAPITALISED` and *may* contain underscores so they are *not* suitable for direct insertion into text shown to the player.
@@ -515,11 +568,21 @@ Returns the ID that this character is known as in this scene.
 
 ### isOlderThan(String age): boolean
 
-Returns `true` if the character is older than the age parameter. 
+Returns `true` if the character is older than the [age](enum#age) parameter. 
+
+**Ages**:
+| ENUM | Scope | Description | Notes |
+| :--- | :---- | :---------- | :---- |
+| `LATE_TEENS` | PC/NPCs | 18 or 19 years-old | You mustn't use text to imply she's younger. |
+| `EARLY_TWENTIES` | PC/NPCs | 20 - 24 years-old | |
+| `TWENTIES` | PC/NPCs | Refers to late-twenties. 25-29 years-old | |
+| `THIRTIES` | PC/NPCs |  | |
+| `FORTIES` | NPCs |  | Male Only |
+| `FIFTIES` | NPCs |  | Male Only |
+| `OLD` | NPCs | Any character 60 or older. | Male Only |
 
 **NOTES:**
-- This parameter *must* be a *valid* Age enum string.
-- See the enum reference for valid Age enum values.
+- This parameter *must* be a *valid* [age](enum#age) enum string.
 - The character must be strictly older for this to return `true`. 
 
 **Example:**
@@ -964,6 +1027,19 @@ Returns the PC's upper-body clothing.
 
 **NOTES:**
 - You should check `getTopStatus()` first to make sure that she's actually wearing some.
+
+**Code Examples:**
+```Velocity
+#if (!$w.getTop().isAlsoLowerBody())##
+You lift your $w.getTop().getBasicDesc() and let the crowd look at your $w.getBra().getBasicDesc(). ##
+#elseif ($w.getTop().hasFlag("LOWCUT"))##
+You pull down the top of your $w.getTop().getBasicDesc() and let the crowd look at your $w.getBra().getBasicDesc().
+#elseif ($w.getTop().getTopType() == "HALTERTOP")##
+You grab the sides of your $w.getTop().getBasicDesc() and pull them together, letting the crowd look at your $w.getBra().getBasicDesc().##
+#else##
+You flash your $w.getBra().getBasicDesc() at the crowd on the patio. ##
+#end##
+```
 
 #### getLegwear(): Legwear
 
@@ -3195,6 +3271,20 @@ Returns either "it" or "they" depending on whether the clothing item is singular
 
 Returns a one or two word description of the item.
 
+**Code Examples:**
+```Velocity
+#if (!$w.getTop().isAlsoLowerBody())##
+You lift your $w.getTop().getBasicDesc() and let the crowd look at your $w.getBra().getBasicDesc(). ##
+#elseif ($w.getTop().hasFlag("LOWCUT"))##
+You pull down the top of your $w.getTop().getBasicDesc() and let the crowd look at your $w.getBra().getBasicDesc().
+#elseif ($w.getTop().getTopType() == "HALTERTOP")##
+You grab the sides of your $w.getTop().getBasicDesc() and pull them together, letting the crowd look at your $w.getBra().getBasicDesc().##
+#else##
+You flash your $w.getBra().getBasicDesc() at the crowd on the patio. ##
+#end##
+```
+
+
 **Examples:** `dress`, `skirt`, `blouse`
 
 #### getColour(): String
@@ -3689,6 +3779,6 @@ Returns `true` if the "allow anal" game option has been set.
 - Check this before writing any anal content.
 
 ----
-draft 2023-10-27 14:18 GMT-7
+draft 2023-10-30 17:04 GMT-7
 
 
