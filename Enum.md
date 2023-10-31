@@ -46,6 +46,9 @@ Age is also checked for dialogue or text that references age differences: typica
 - I have had some requests to open up older ages for female characters, and may do so in the future. For the time being though you shouldn't worry about writing for characters that can't exist in the current version of the game.
 
 **FUNCTIONS:**
+[isOlderThan](Context-Objects#isolderthanstring-age-boolean)
+
+
 
 ----
 draft 2023-10-30 17:01 GMT-7
