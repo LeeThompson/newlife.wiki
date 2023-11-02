@@ -339,7 +339,13 @@ Sets the character's alcohol level to zero.
 
 ### Persistent Character Flags
 
-These methods allow you to set string or integer flags for any character. These are stored internally as key-value pairs where the keys are strings and the values are either strings or integers. Each character has separate maps of these values. These flags are persistent and will be stored for the whole game unless removed. Use the player object `$w` for flags not related to any particular character.
+These methods allow you to set string or integer flags for any character. 
+These are stored internally as key-value pairs where the keys are strings and the values are either strings or integers. 
+
+**NOTES:**
+- Each character has separate maps of these values. 
+- Use the player object `$w` for flags not related to any particular character.
+- These flags are persistent and will be stored for the whole game unless removed. 
 
 **DEVELOPER NOTES:**
 - If you're writing content that you intend to submit for the game then you needn't use these, use the test values for GameFlags instead and I'll set up the correct values when I integrate the scene into the game.
@@ -951,6 +957,8 @@ Returns a string describing the PC's breasts.
 **NOTES:**
 - String is lowercase with no preceding or trailing spaces.
 - See the enum section on Breasts for the descriptions of each breast-size.
+- Size will increase by one level in the late stages of pregnancy, returning to normal after birth.
+- Female NPCs have this [method](Context-Objects#getbreastsdesc-string-1) as well.
 
 #### getFigureDesc(): String
 
@@ -1235,12 +1243,12 @@ Returns the PC's figure as an enum string value.
 Returns the PC's breast size as a string enum. 
 
 **BREAST TYPES:**
-| Enum | Description |
-| ---- | ------------ |
-| `SMALL` | "small but perky tits" |
-| `MEDIUM_SMALL` | "pert tits" |
-| `MEDIUM_LARGE` | "full breasts" |
-| `LARGE` | "heavy breasts" |
+| ENUM | Scope | Description | Notes |
+| :--- | :---- | :---------- | :---- |
+| `SMALL` | PC/NPCs | small but perky tits | |
+| `MEDIUM_SMALL` | PC/NPCs | pert tits | |
+| `MEDIUM_LARGE` | PC/NPCs| full breasts | |
+| `LARGE` | PC/NPCs | heavy breasts | |
 
 **NOTES:**
 - This isn't suitable to be inserted into text shown to the player, use `getBreastsDesc` for that. See the enum reference for possible values.
@@ -1313,6 +1321,8 @@ Returns `true` if the PC is lactating.
 **NOTES:**
 - Lactation is something which may be worth mentioning in descriptions or in text based around her breasts.
 - You shouldn't make assumptions about pregnancy from this trait. It's possible to not be lactating despite being heavily pregnant (if lactation is disabled in the game options) and it's possible to be lactating despite never having been pregnant due to the milky trait.
+- Female NPCs have a [method](Context-Objects#islactating-boolean-1) that uses the same name.
+
 
 #### isMum(): boolean
 
@@ -1372,7 +1382,7 @@ Then if the text covers the man's behaviour similar checks need to be made for h
 
 #### isSingle(): boolean
 
-Returns `true` if the PC does not have a partner (i.e. a boyfriend, fiancÃ© or husband).
+Returns `true` if the PC does not have a partner (i.e. a boyfriend, fiancé or husband).
 
 #### isMarried(): boolean
 
@@ -1691,10 +1701,10 @@ Once bastard points reach or exceed 100 there'll be a decision scene at the star
 
 Bastard points have no effect for Female NPCs currently, but this may change in the future so it's preferable to call this method when relevant.
 
-Some special NPCs are automatically flagged as bastards â€“ such as the lowlives and the perverted sales client. It isn't necessary to add bastard points when writing scenes for these NPCs.
+Some special NPCs are automatically flagged as bastards – such as the lowlives and the perverted sales client. It isn't necessary to add bastard points when writing scenes for these NPCs.
 
 **USAGE:**
-- Points should be added when the character does something that shows them to be an awful person. This won't always apply to liking loss in general â€“ a refined character might take offence at public improprieties or a romantic one might be upset by unromantic behaviour, but these should not give bastard points.
+- Points should be added when the character does something that shows them to be an awful person. This won't always apply to liking loss in general – a refined character might take offence at public improprieties or a romantic one might be upset by unromantic behaviour, but these should not give bastard points.
 - Directly insulting the PC should give 10 points unless there's a good and justifiable reason for it. 
 - More serious actions should give more.
 - Atthe highest extreme, catching the NPC sabotaging the PC's pills gives 100.
@@ -1706,9 +1716,9 @@ Some special NPCs are automatically flagged as bastards â€“ such as the low
 Adds the specified trait to the NPC.
 
 **NOTES:**
-- To be used very sparingly â€“ typically for adding the handful of traits that represent things that happen in-game such as `TROUNCED`. Most scenes will not need to call this.
+- To be used very sparingly – typically for adding the handful of traits that represent things that happen in-game such as `TROUNCED`. Most scenes will not need to call this.
 - Does *not* check for opposite traits first. You need to do this manually before calling the method.
-- This also won't check if it's a valid trait for their gender â€“ you need to check that too. Wrong-gender traits typically won't cause bugs the same way opposite ones would, but it's still something that needs to be handled before submitting a scene.
+- This also won't check if it's a valid trait for their gender – you need to check that too. Wrong-gender traits typically won't cause bugs the same way opposite ones would, but it's still something that needs to be handled before submitting a scene.
 
 #### addRelationshipFlag(String flag): void
 
@@ -1726,7 +1736,7 @@ Sets the specified sexual activity as having taken place, which may count as che
 
 **NOTES:**
 - If your scene is a sub-scene then you should check for the scene flag `NOT_CHEATING` (case sensitive). This can also be set before calling transition to a makeout or other existing Newlife scene, and will stop it from counting any sexual content as being cheating. This should be done if the PC's actions are with the knowledge & consent of her partner.
-- Additionally, it shouldn't count as cheating if something happens that the PC hasn't welcomed or initiated â€“ for example if a guy just walks up and grabs her tits. However, if she's been flirting with him first then it should anger her SO and therefore should count as cheating.
+- Additionally, it shouldn't count as cheating if something happens that the PC hasn't welcomed or initiated – for example if a guy just walks up and grabs her tits. However, if she's been flirting with him first then it should anger her SO and therefore should count as cheating.
 - This method should be called when the PC engages in any relevant SexualActivity with an NPC.
 - Currently `ANAL` is *not* a valid call for female NPCs, and will cause an error if used as the activity parameter with them.  
 - Calling this method with "SEX" as the activity will also set the PC to no longer be a virgin (or lesbian virgin as appropriate) if she was one before.
@@ -1849,7 +1859,7 @@ Increases the PC's knowledge by the supplied amount up to the cap set in the sec
 - This affects the information shown about this NPC in the character browser.
 - The psychic cheat gives the PC maximum knowledge for all NPCs.
 - Once knowledge reaches a total of 4 or *higher* the NPC's relationship status will switch from `STRANGER` to `ACQUAINTANCE`, unless it was already higher.
-- The game automatically increases the cap based on relationship levels â€“ you don't need to do this.
+- The game automatically increases the cap based on relationship levels – you don't need to do this.
 - You also don't need to handle the `PERCEPTIVE` trait: this is dealt with when knowledge is checked, not when it's awarded.
 - Knowledge should never be decreased.
 
@@ -2302,7 +2312,7 @@ Returns `true `if the PC has performed the sexual act at some point with this NP
 
 **NOTES:**
 - See the enum guide for a list of valid sexual activities. 
-- This has some overlap with methods like `getHadSex` â€“ use whichever is most convenient.
+- This has some overlap with methods like `getHadSex` – use whichever is most convenient.
 - These values are never removed, so you can be confident that if the method returns `false` for kissing then the PC has never kissed this NPC, at least not unless there's a bug somewhere with the value being set.
 - The method can't tell you how recently this happened though, or how often, or in which context. It's usually ok to make reasonable assumptions though.
 - Entering a value not in the list of valid sexual activites will result in an error.
@@ -2512,7 +2522,8 @@ Returns a string describing the NPC's breasts.
 **NOTES:**
 - String is lowercase with no preceding or trailing spaces.
 - See the enum section on Breasts for the descriptions of each breast-size.
-- Identical to the PC's method of the same name.
+- Size will increase by one level in the late stages of pregnancy, returning to normal after birth.
+- PC has this [method](Context-Objects#getbreastsdesc-string) as well.
 
 **Example:** `full breasts`.
 
@@ -2674,12 +2685,12 @@ Returns `true` if the character is completely naked *or* if she's only wearing l
 Returns the NPC's breast size as a string enum. 
 
 **BREAST TYPES:**
-| Enum | Description |
-| ---- | ------------ |
-| `SMALL` | "small but perky tits" |
-| `MEDIUM_SMALL` | "pert tits" |
-| `MEDIUM_LARGE` | "full breasts" |
-| `LARGE` | "heavy breasts" |
+| ENUM | Scope | Description | Notes |
+| :--- | :---- | :---------- | :---- |
+| `SMALL` | PC/NPCs | small but perky tits | |
+| `MEDIUM_SMALL` | PC/NPCs | pert tits | |
+| `MEDIUM_LARGE` | PC/NPCs| full breasts | |
+| `LARGE` | PC/NPCs | heavy breasts | |
 
 **NOTES:**
 - This isn't suitable to be inserted into text shown to the player, use `getBreastsDesc` for that. See the enum reference for possible values.
@@ -2767,7 +2778,7 @@ Returns `true` if the character is lactating.
 **NOTES:**
 - Lactation is something which may be worth mentioning in descriptions or in text based around her breasts.
 - You shouldn't make assumptions about pregnancy from this trait. It's possible to not be lactating despite being heavily pregnant (if lactation is disabled in the game options) and it's possible to be lactating despite never having been pregnant due to the milky trait.
-- Identical to the PC method of the same name.
+- Identical to the PC [method](Context-Objects#islactating-boolean) of the same name.
 
 #### isMum(): boolean
 
@@ -3719,7 +3730,7 @@ Adds a numeric modifier for the next time job performance is calculated.
 - This will only affect job performance once. The modifier can be positive or negative.
 - Job performance affects the performance-related component of pay and the chances of promotion. Low performance can lead to negative events, potentially even a sacking.
 - A large temporary modifier could get the PC a promotion even if her skills wouldn't normally be good enough, although getting promoted beyond her abilities will affect performance in the future as higher jobs have higher expectations.
-- This method should typically be used if the PC does something that affects how she does at work that week â€“ it's most commonly used in workplace events.
+- This method should typically be used if the PC does something that affects how she does at work that week – it's most commonly used in workplace events.
 - Job performance is not strictly capped in either direction (it can be negative), but it's commonly in the 0-100 range based on work skills with modifiers for stress, traits and so on.
 
 #### addStat(String stat): void
@@ -3735,7 +3746,7 @@ Increases the stat represented by the stat parameter by the amount of the second
 Sets the stat to the amount provided, regardless of what its previous value was. 
 
 **NOTES:**
-Equivalent to calling `addStat(stat,(getStat(stat)\*-1)+amount)`.
+Equivalent to calling `addStat(stat,(getStat(stat)*-1)+amount)`.
 
 #### removeGameFlag(String): void
 
@@ -3778,7 +3789,5 @@ Returns `true` if the "allow anal" game option has been set.
 **NOTES:**
 - Check this before writing any anal content.
 
-----
-draft 2023-10-30 17:04 GMT-7
 
 
