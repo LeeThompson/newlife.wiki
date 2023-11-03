@@ -1,2 +1,2 @@
 ----
-[[Home]] ⋅ [[Context Objects|Context-Objects]] ⋅ [[Enum]] ⋅ [[YML]] ⋅ [[Velocity]] ⋅ [[Guides]] ⋅ [[Index]]
+[[Home]] ⋅ [[Context Objects|Context-Objects]] ⋅ [[Enum]] ⋅ [[Flags]] ⋅ [[Mechanics]] ⋅ [[YML]] ⋅ [[Velocity]] ⋅ [[Guides]] ⋅ [[Index]]
