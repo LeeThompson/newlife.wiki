@@ -1,4 +1,6 @@
-# Flags
+# Overview
+
+This is a reference of all the *known* flags used in Newlife.
 
 | Flag | Scope | Type | Description | Notes |
 | :--- | :---- | :--- | :---------- | :---- |
