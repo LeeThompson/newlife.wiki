@@ -1,5 +1,20 @@
 Flags are boolean, string or integer values stored in character, scene or gamedata contexts.
 
+## Character
+
+## Relationship
+
+## Items
+
+| Flag | Scope | Type | Description | Notes |
+| :--- | :---- | :--- | :---------- | :---- |
+| `SEE_THROUGH` | PC/NPC | Item | Marks the clothing item as "see through" | |
+| `THIN` | PC/NPC | Item | Marks the clothing item as "thin" | |
+| `LOWCUT` | PC/NPC | Item | Marks the clothing item as "lowcut" | |
+| `LACY`  | PC/NPC | Item | Marks the clothing item as "lacy" | |
+
+## Scene
+
 | Flag | Scope | Type | Description | Notes |
 | :--- | :---- | :--- | :---------- | :---- |
 | `SOPHISTICATED_SALES_NO_SEX` | Scene | | | |
@@ -20,16 +35,6 @@ Flags are boolean, string or integer values stored in character, scene or gameda
 | `SP_WANTS_INSEMINATE` | Scene | | | Used by `spMain` |
 | `SP_WANTS_ORAL` | Scene | | | Used by `spMain` |
 | `SP_WANTS_ANAL` | Scene | | | Used by `spMain` |
-| `SEE_THROUGH` | PC/NPC | Item | Marks the clothing item as "see through" | |
-| `THIN` | PC/NPC | Item | Marks the clothing item as "thin" | |
-| `LOWCUT` | PC/NPC | Item | Marks the clothing item as "lowcut" | |
-| `LACY`  | PC/NPC | Item | Marks the clothing item as "lacy" | |
-
-## Character
-
-## Relationship
-
-## Items
 
 ## GameFlags
 
