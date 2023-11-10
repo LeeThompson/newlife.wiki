@@ -3754,6 +3754,9 @@ $gd.addJobPerformanceModifier(5)
 
 Increases the Stat by 1.
 
+**NOTES:**
+- The parameter *must* be a valid Stat.
+
 **Code Examples:**
 ```Velocity
 $gd.addStat("BEATINGS_GIVEN")
@@ -3762,6 +3765,9 @@ $gd.addStat("BEATINGS_GIVEN")
 #### addStat(String stat, int amount): void
 
 Increases the stat represented by the stat parameter by the amount of the second parameter.
+
+**NOTES:**
+- The parameter *must* be a valid Stat.
 
 **Code Examples:**
 ```Velocity
@@ -3773,7 +3779,8 @@ $gd.addStat("BEATINGS_GIVEN", 4)
 Sets the stat to the amount provided, regardless of what its previous value was. 
 
 **NOTES:**
-Equivalent to calling `addStat(stat,(getStat(stat)*-1)+amount)`.
+- The parameter *must* be a valid Stat.
+- Equivalent to calling `addStat(stat,(getStat(stat)*-1)+amount)`.
 
 **Code Examples:**
 ```Velocity
@@ -3782,7 +3789,10 @@ $gd.setStat("COMPELLED_HYPNOSIS_SESSION",$weeksBeforeRepeat)
  
 #### removeGameFlag(String): void
 
-Un-sets the supplied GameFlag.
+Removes the supplied GameFlag.
+
+**NOTES:**
+- The parameter *must* be a valid GameFlag.
 
 **Code Examples:**
 ```Velocity
@@ -3794,7 +3804,7 @@ $gd.removeGameFlag("HIRED_HYPNOTIST")
 Sets the GameFlag that matches the parameter. 
 
 **NOTES:**
-- An error will be thrown if the parameter isn't a valid value.
+- The parameter *must* be a valid GameFlag.
 
 **Code Examples:**
 ```Velocity
@@ -3802,7 +3812,7 @@ $gd.setGameFlag("HIRED_HYPNOTIST")
 ```
 
 **DEVELOPER'S NOTES:**
-Game-flags are used to convey information across scene chains.
+GameFlags are used to convey information across scene chains.
 For instance, if you need to flag that your scene has happened so you can vary its text on repeats. 
 You can use the `TEST_FLAG` in testing, but make sure to let me know what new flag is needed and how it's to be used when you submit the scene.
 
@@ -3823,7 +3833,10 @@ $w.getName() returned home after another day of being a $gd.getJobTitle().
 
 #### getStat(String stat): int
 
-Returns the integer value of the stat. The parameter *must* be a valid stat.
+Returns the integer value of the stat. 
+
+**NOTES:**
+- The parameter *must* be a valid Stat.
 
 **Code Examples:**
 ```Velocity
@@ -3837,7 +3850,10 @@ Returns the integer value of the stat. The parameter *must* be a valid stat.
 
 #### hasGameFlag(String flag): boolean
 
-Returns `true` if the submitted gameflag is set. The parameter *must* be a valid GameFlag.
+Returns `true` if the GameFlag is set.
+
+**NOTES:**
+- The parameter *must* be a valid GameFlag.
 
 **Code Examples:**
 ```Velocity
