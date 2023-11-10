@@ -3521,9 +3521,9 @@ In actual dialogue actions it's usually worth including dozens of lines, each wi
 
 This method will return `null` if the input list is `null` or empty. That usually won't lead to readable text, so it's often also a good idea to include some default lines or ones where their conditions guarantee at least one possibility.
 
-### Other Actions
+## Other Actions
 
-#### addFlag(String): void
+### addFlag(String): void
 
 Saves a scene flag that can be checked with `$scene.hasFlag(String)` later.
 
@@ -3533,7 +3533,8 @@ Saves a scene flag that can be checked with `$scene.hasFlag(String)` later.
 **DEVELOPER'S NOTES:**
 I will at some point write a list of flags that can be returned from the makeout and sex sub-scenes, although this is likely to be one of the later documentation tasks.
 
-#### removeFlag(String): void
+----
+### removeFlag(String): void
 
 Removes the provided scene flag. 
 
@@ -3541,7 +3542,8 @@ Removes the provided scene flag.
 - This can be any string, but the method will do nothing if it doesn't match a flag that's been set.
 - Some sub-scenes may set scene flags that are intended for use in the returning section of their parent scene and should be un-set afterwards, especially if the same sub-scene can be entered repeatedly and you want to avoid information from previous calls contaminating the response to later ones.
 
-#### clearPostSexFlags(): void
+----
+### clearPostSexFlags(): void
 
 //EDIT: This is a strange sentence //
 Removes a sex of scene flags that are mainly intended for returning actions to track what happened in a preceding sex or makeout scene.
@@ -3553,13 +3555,14 @@ Removes a sex of scene flags that are mainly intended for returning actions to t
 - This method is also called when you change active male NPC via `setActiveMaleNpc`, as long as the previous active NPC was set to a different character than the new one. This also clears a number of NPC-specific scene flags, such as `AGREED_ROUGH`.
 - The list of flags removed by this is as follows: `COME_IN_MOUTH`, `FINISHED_SEX`, `FINISHED_ANAL_SEX`, `CAME_INSIDE`, `CAME_INSIDE_ANAL`, `MO_REJECTION`, `STOPPED_SEX`, `BLOCK_REJECTIONS`, `BLOCK_REQ_STOP_ROUGH`
 
-#### setActiveMaleNpc(ContextMaleNpc): void
+----
+### setActiveMaleNpc(ContextMaleNpc): void
 
 Sets the active male NPC. 
 
 **NOTES:**
 - This can be important because it affects which NPC's attractiveness modifies the PC's arousal. Scenes with multiple NPCs may also want to restrict some NPC actions to the active NPC.
-- Changing an active male NPC will also clear certain scene-flags that are assumed to be specific to the previous guy.
+- Changing an active male NPC will also clear certain SceneFlags that are assumed to be specific to the previous guy.
 - If your scene has no male NPCs then you'll obviously never use this.
 - If your scene is a sub-scene with just a single male NPC then you usually won't need to use this as the parent should generally have set arousal from that NPC. 
 - If you need the active NPC to be populated (e.g. to use the `isRoughAgreed `method) then use `setActiveMaleNpcNoArousal` *instead* of this method. Otherwise the NPC's attractiveness modifier could end up being added twice to the PC's arousal.
@@ -3568,7 +3571,8 @@ Sets the active male NPC.
 - It is safe to call this method when the new active male NPC is the same as the current one, in that case it does nothing.
 - Also see `setActiveMaleNpcNoArousal`
 
-#### setActiveMaleNpcNoArousal(ContextMaleNpc): void
+----
+### setActiveMaleNpcNoArousal(ContextMaleNpc): void
 
 Sets the active male NPC, but does *not* change arousal values or scene flags.
 
@@ -3576,7 +3580,8 @@ Sets the active male NPC, but does *not* change arousal values or scene flags.
 - This should be used when your scene is a sub-scene and the parent will have already set arousal based on the NPC's attractiveness, but you want them to be set as active in your scene so you can use methods like `isAgreedRough` or reference them with `$activeMaleNpc`.
 - Also see `setActiveMaleNpc`
 
-#### hideNpc(ContextNpc): void
+----
+### hideNpc(ContextNpc): void
 
 Hides the NPC.
 
@@ -3590,7 +3595,8 @@ Hides the NPC.
 - You might use this if you need a 'reference' NPC who isn't present but whose stats you'll need to check. Such as if your scene involves the PC talking about her boyfriend with one of her friends then you could have the boyfriend as an NPC so you can check his stats but hide him so it won't seem like he's there.
 - If the NPC is to be hidden initially then you should call this method in the intro section.
 
-#### unHideNpc(ContextNpc): void
+----
+### unHideNpc(ContextNpc): void
 
 Stops the NPC from being hidden.
 
@@ -3599,7 +3605,8 @@ Stops the NPC from being hidden.
 - Also see `isNpcHidden`
 - Takes an NPC (of either gender) as an argument. 
 
-#### inseminateNpc(ContextMaleNpc, ContextFemaleNpc, int) : void
+----
+### inseminateNpc(ContextMaleNpc, ContextFemaleNpc, int) : void
 
 Inseminates the female NPC by the male one. 
 
@@ -3612,47 +3619,54 @@ Inseminates the female NPC by the male one.
 - Set the third parameter to zero for default situations where the male NPC cums inside the female one. 
 - set the third parameter to -10 for situations where he partially pulls out but not well enough.
 
-### Text Getters
+----
+## Text Getters
 
-#### addPossessiveSuffix(String): String
+### addPossessiveSuffix(String): String
 
 A helper method that returns the input string with a possessive suffix added. 
 
 **Examples:** `John` to `John's`; `Lewis` to `Lewis'`.
 
-#### capitalise(String): String
+----
+### capitalise(String): String
 
 Returns the input string capitalised.
 
 **NOTES:**
 - Used if you're retrieving a non-capitalised string value from a method and want to use it to start a sentence.
 
-#### getArticle(String): String
+----
+### getArticle(String): String
 
 Gets the article ("a" or "an") appropriate to the provided string.
 
-#### getFloor(): String
+----
+### getFloor(): String
 
 Returns the floor description for this scene's location.
 
 **Example:** `softly-carpeted floor`
 
-#### getWall(): String
+----
+### getWall(): String
 
 Returns the wall description in this scene's location.
 
 **Example:** `dirty alleyway wall`
 
-### Condition methods
+----
+## Condition methods
 
-#### getActiveMaleNpc(): MaleNpc
+### getActiveMaleNpc(): MaleNpc
 
 Returns the active male NPC context object. 
 
 **NOTES:**
 - Equivalent to using `$activeMaleNpc`.
 
-#### percent(int): boolean
+----
+### percent(int): boolean
 
 Makes a random check with a percentage chance of success equal to the supplied int. 
 
@@ -3660,7 +3674,8 @@ Makes a random check with a percentage chance of success equal to the supplied i
 - Values of zero or less will *always* return `false`
 - Values of 100 or greater will *always* return `true`
 
-#### randomNumber(int limit): int
+----
+### randomNumber(int limit): int
 
 Returns a random number from 0 to limit-1. 
 
@@ -3669,32 +3684,37 @@ Returns a random number from 0 to limit-1.
 
 **Example:** `randomNumber(3) `will return either 0, 1 or 2. 
 
-#### randomBoolean: boolean
+----
+### randomBoolean: boolean
 
 Returns either true or false, at random.
 
-#### hasFlag(String): boolean
+----
+### hasFlag(String): boolean
 
-Returns `true` if the scene-flag represented by the parameter has been set, either via the `$scene.addFlag` method in a custom scene or by a sub-scene. 
+Returns `true` if the SceneFlag represented by the parameter has been set, either via the `$scene.addFlag` method in a custom scene or by a sub-scene. 
 
 **NOTES:**
 - Scene flags are not an enum and can be any string.
 
-#### getHasBed(): boolean
+----
+### getHasBed(): boolean
 
 Returns `true` if this scene's location has a bed. 
 
 **NOTES:**
 - Transitions to the lying makeout should only happen in locations with beds.
 
-#### isOutside(): boolean
+----
+### isOutside(): boolean
 
 Returns `true` if this scene's location counts as being outside. 
 
 **NOTES:**
 - The main effect of this is to use "ground" instead of "floor".
 
-#### isNpcHidden(ContextNpc): boolean
+----
+### isNpcHidden(ContextNpc): boolean
 
 Returns `true` if the NPC referenced is hidden.
 
@@ -3703,8 +3723,8 @@ Returns `true` if the NPC referenced is hidden.
 - Also see `unHideNpc`
 - Takes an NPC (of either gender) as an argument. 
 
-
-#### isRoughAgreed(): boolean
+----
+### isRoughAgreed(): boolean
 
 Returns `true` if rough-mode has been agreed with the current active male NPC.
 
@@ -3715,7 +3735,8 @@ Returns `true` if rough-mode has been agreed with the current active male NPC.
 - This method does *not* check the `BLOCK_ROUGH` trait. It's assumed that these characters will not be able to access a situation where the `AGREED_ROUGH` flag or always-rough relationship status will be set.
 - If your scene is setting `AGREED_ROUGH` or the always-rough relationship status then you should *first* check for the `BLOCK_ROUGH` trait before doing so.
 
-#### isNpcRough(boolean allowBehaviourFaking): boolean
+----
+### isNpcRough(boolean allowBehaviourFaking): boolean
 
 Returns `true` if the active male NPC is allowed to take rough actions.
 
@@ -3735,7 +3756,6 @@ These methods use the context id `gd`.
 ----
 ## Actions
 
-----
 ### addJobPerformanceModifier(int amount): void
 
 Adds a numeric modifier for the next time job performance is calculated. 
@@ -3828,7 +3848,6 @@ You can use the `TEST_FLAG` in testing, but make sure to let me know what new fl
 ----
 ## Text Getters
 
-----
 ### getJobTitle(): String
 
 Return's the PC's job title. 
@@ -3842,7 +3861,6 @@ $w.getName() returned home after another day of being a $gd.getJobTitle().
 ----
 ## Condition methods
 
-----
 ### getStat(String stat): int
 
 Returns the integer value of the Stat. 
