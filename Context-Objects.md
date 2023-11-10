@@ -3751,9 +3751,19 @@ Adds a numeric modifier for the next time job performance is calculated.
 
 Increases the Stat by 1.
 
+**Code Examples:**
+```Velocity
+$gd.addStat("BEATINGS_GIVEN")
+```
+
 #### addStat(String stat, int amount): void
 
 Increases the stat represented by the stat parameter by the amount of the second parameter.
+
+**Code Examples:**
+```Velocity
+$gd.addStat("BEATINGS_GIVEN", 4)
+```
 
 #### setStat(String stat, int amount): void
 
@@ -3762,9 +3772,19 @@ Sets the stat to the amount provided, regardless of what its previous value was.
 **NOTES:**
 Equivalent to calling `addStat(stat,(getStat(stat)*-1)+amount)`.
 
+**Code Examples:**
+```Velocity
+$gd.setStat("COMPELLED_HYPNOSIS_SESSION",$weeksBeforeRepeat)
+```
+ 
 #### removeGameFlag(String): void
 
 Un-sets the supplied GameFlag.
+
+**Code Examples:**
+```Velocity
+$gd.removeGameFlagremoveGameFlag("HIRED_HYPNOTIST")
+```
 
 #### setGameFlag(String): void
 
@@ -3772,6 +3792,11 @@ Sets the GameFlag that matches the parameter.
 
 **NOTES:**
 - An error will be thrown if the parameter isn't a valid value.
+
+**Code Examples:**
+```Velocity
+$gd.setGameFlag("HIRED_HYPNOTIST")
+```
 
 **DEVELOPER'S NOTES:**
 Game-flags are used to convey information across scene chains.
@@ -3786,15 +3811,39 @@ Return's the PC's job title.
 
 **Example:** `trainee saleswoman`
 
+**Code Examples:**
+```Velocity
+$w.getName() returned home after another day of being a $gd.getJobTitle().
+```
+
 ### Condition methods
 
 #### getStat(String stat): int
 
 Returns the integer value of the stat. The parameter *must* be a valid stat.
 
+**Code Examples:**
+```Velocity
+#set($temp = $gd.getStat("TIMES_MUGGED"))
+#if($temp > 0)
+  $w.getName() has been mugged $temp times.
+#else
+  $w.getName() has been lucky so far!
+#end
+```
+
 #### hasGameFlag(String flag): boolean
 
 Returns `true` if the submitted gameflag is set. The parameter *must* be a valid GameFlag.
+
+**Code Examples:**
+```Velocity
+#if($hasGameFlag("CAN_HIRE_HYPNOTISTS))
+  $w.getName() has seen the hypnotist flyer.
+#else
+  $w.getName() has not seen the hypnotist flyer.
+#end
+```
 
 #### getAllowAnal(): boolean
 
@@ -3805,7 +3854,6 @@ Returns `true` if the "allow anal" game option has been set.
 - Alternate Syntax: `$gd.allowAnal`
 
 **Code Examples:**
-
 ```Velocity
 #if($gd.getAllowAnal())
   Anal Sex Content
