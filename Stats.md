@@ -35,3 +35,13 @@ Stats are global integers stored in the GameData (`gd`) context.  They are used 
 | `WEEKS_SINCE_SEX`|||
 | `WEEKS_UNTIL_RENT_PAYMENT`|Weeks until the next rental payment is due||
 | `WORK_TROUBLE_COUNTDOWN`|||
+
+## Functions
+
+| Function | Type | Scope | Mechanic/Item | Change | Parameters | Returns |
+| :------- | :--- | :---- | :------------ | :----- | :---- | :---- |
+| [addStat](Context-Objects#addstatstring-stat-void) | Modify	| GameData |Stats | Increments the stat by 1 | String `<stat>` | Void |
+| [addStat](Context-Objects#addstatstring-stat-int-amount-void)	| Modify	| GameData | Stats | Increments the stat by the specified amount | String `<stat>`, Integer amount | Void |
+| [getStat](Context-Objects#getstatstring-stat-int)	| Condition |	GameData| Stats	| Gets the value for the supplied stat. |	String `<stat>` |	Integer |
+| [setStat](Context-Objects#setstatstring-stat-int-amount-void)	| Modify | GameData |	Stats	| Sets the stat to the amount provided, regardless of what its previous value was. | String `<stat>`, Integer amount | Void |
+
