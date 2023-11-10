@@ -3752,7 +3752,7 @@ $gd.addJobPerformanceModifier(5)
 
 #### addStat(String stat): void
 
-Increases the Stat by 1.
+Increases the specified Stat by 1.
 
 **NOTES:**
 - The parameter *must* be a valid Stat.
@@ -3764,7 +3764,7 @@ $gd.addStat("BEATINGS_GIVEN")
 
 #### addStat(String stat, int amount): void
 
-Increases the stat represented by the stat parameter by the amount of the second parameter.
+Increases the specified Stat by the specified *amount*.
 
 **NOTES:**
 - The parameter *must* be a valid Stat.
@@ -3776,7 +3776,7 @@ $gd.addStat("BEATINGS_GIVEN", 4)
 
 #### setStat(String stat, int amount): void
 
-Sets the stat to the amount provided, regardless of what its previous value was. 
+Sets specified Stat to specified *amount*.
 
 **NOTES:**
 - The parameter *must* be a valid Stat.
@@ -3833,7 +3833,7 @@ $w.getName() returned home after another day of being a $gd.getJobTitle().
 
 #### getStat(String stat): int
 
-Returns the integer value of the stat. 
+Returns the integer value of the Stat. 
 
 **NOTES:**
 - The parameter *must* be a valid Stat.
