@@ -120,7 +120,7 @@ Condition methods retrieve booleans, enum string values, other objects or genera
 ----
 #  Character
 
-Character methods are available on all character objects: player, maleNPCs and femaleNPCs.
+Character methods are available on *all* character objects: playerCharacter, maleNPCs and femaleNPCs.
 
 ----
 ## Actions
@@ -151,10 +151,10 @@ Arousal strongly affects *willpower* tests. It's relevant in some text as well: 
 
 ```Velocity
 #if(!$f.arousalEnjoy)
-  $f.addArousalSmall()##
+  $f.addArousalSmall()
 #end
 #if(!$m.arousalEnjoy)
-  $m.addArousalSmall()##
+  $m.addArousalSmall()
 #end
 ```
 
@@ -178,6 +178,7 @@ Provides a very large increase to arousal.
 - Opposite of [reduceArousalHuge](#reducearousalhuge-void).
 - Use this only if something is supposed to be exceptionally arousing or if your scene wants to summarise an extended makeout in one action.
 
+----
 #### addArousalLarge(): void
 
 Provides a significant increase to arousal.
