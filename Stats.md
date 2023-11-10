@@ -6,6 +6,7 @@ Stats are global integers stored in the GameData (`gd`) context.  They are used 
 | `ANAL_ORGASMS`|||
 | `ANAL_PARTNERS`|||
 | `ANAL_SHAGS`|||
+| `BEATINGS_GIVEN`|||
 | `BEST_JOB_PERFORMANCE`|||
 | `COMPELLED_HYPNOSIS_SESSION`|||
 | `CUNNILINGUS_ORGASMS`|||
@@ -34,4 +35,3 @@ Stats are global integers stored in the GameData (`gd`) context.  They are used 
 | `WEEKS_SINCE_SEX`|||
 | `WEEKS_UNTIL_RENT_PAYMENT`|Weeks until the next rental payment is due||
 | `WORK_TROUBLE_COUNTDOWN`|||
-| `BEATINGS_GIVEN`|||
