@@ -3732,8 +3732,6 @@ Returns `true` if the active male NPC is allowed to take rough actions.
 **REMINDER:**
 These methods use the context id `gd`.  
 
-*For example:* `$gd.addJobPerformanceModifier(5)`
-
 ## Actions
 
 #### addJobPerformanceModifier(int amount): void
@@ -3746,6 +3744,11 @@ Adds a numeric modifier for the next time job performance is calculated.
 - A large temporary modifier could get the PC a promotion even if her skills wouldn't normally be good enough, although getting promoted beyond her abilities will affect performance in the future as higher jobs have higher expectations.
 - This method should typically be used if the PC does something that affects how she does at work that week – it's most commonly used in workplace events.
 - Job performance is not strictly capped in either direction (it can be negative), but it's commonly in the 0-100 range based on work skills with modifiers for stress, traits and so on.
+
+**Code Examples:**
+```Velocity
+$gd.addJobPerformanceModifier(5)
+```
 
 #### addStat(String stat): void
 
