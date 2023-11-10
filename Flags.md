@@ -1,4 +1,4 @@
-# Flags
+Flags are boolean, string or integer values stored in character, scene or gamedata contexts.
 
 | Flag | Scope | Type | Description | Notes |
 | :--- | :---- | :--- | :---------- | :---- |
