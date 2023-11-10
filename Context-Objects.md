@@ -3727,11 +3727,13 @@ Returns `true` if the active male NPC is allowed to take rough actions.
 - When gating rough NPC actions behind this boolean, it will often be useful to write PC-reactions for both situations: where she's agreed to be treated roughly, and when she hasn't. In the latter case consider text for `LIKES_ROUGH` (where she enjoys it) and `LOW_SELF_ESTEEM` (where she accepts it as her due) as well as a default section where she's annoyed or angry.
 
 ----
+----
 # GameData methods
 
 **REMINDER:**
 These methods use the context id `gd`.  
 
+----
 ## Actions
 
 #### addJobPerformanceModifier(int amount): void
@@ -3816,6 +3818,7 @@ GameFlags are used to convey information across scene chains.
 For instance, if you need to flag that your scene has happened so you can vary its text on repeats. 
 You can use the `TEST_FLAG` in testing, but make sure to let me know what new flag is needed and how it's to be used when you submit the scene.
 
+----
 ### Text Getters
 
 #### getJobTitle(): String
@@ -3828,7 +3831,7 @@ Return's the PC's job title.
 ```Velocity
 $w.getName() returned home after another day of being a $gd.getJobTitle().
 ```
-
+----
 ### Condition methods
 
 #### getStat(String stat): int
