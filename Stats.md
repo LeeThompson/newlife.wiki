@@ -40,8 +40,8 @@ Stats are global integers stored in the GameData (`gd`) context.  They are used 
 
 | Method | Type |  Change | Parameters | Returns |
 | :------- | :--- | :----- | :---- | :---- |
-| [addStat](Context-Objects#addstatstring-stat-void) | Modify	| Increments the stat by 1 | String `<stat>` | Void |
-| [addStat](Context-Objects#addstatstring-stat-int-amount-void)	| Modify	| Increments the stat by the specified amount | String `<stat>`, Integer amount | Void |
-| [getStat](Context-Objects#getstatstring-stat-int)	| Condition |	Gets the value for the supplied stat. |	String `<stat>` |	Integer |
-| [setStat](Context-Objects#setstatstring-stat-int-amount-void)	| Modify | Sets the stat to the amount provided, regardless of what its previous value was. | String `<stat>`, Integer amount | Void |
+| [addStat](Context-Objects#addstatstring-stat-void) | Modify	| Increments the Stat by 1. | String `<stat>` | Void |
+| [addStat](Context-Objects#addstatstring-stat-int-amount-void)	| Modify	| Increments the Stat by the specified *amount*. | String `<stat>`, Integer *amount* | Void |
+| [getStat](Context-Objects#getstatstring-stat-int)	| Condition |	Gets the value for the supplied Stat. |	String `<stat>` |	Integer |
+| [setStat](Context-Objects#setstatstring-stat-int-amount-void)	| Modify | Sets the Stat to specified *amount*. | String `<stat>`, Integer *amount* | Void |
 
