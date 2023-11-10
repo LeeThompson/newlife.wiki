@@ -3783,7 +3783,7 @@ Un-sets the supplied GameFlag.
 
 **Code Examples:**
 ```Velocity
-$gd.removeGameFlagremoveGameFlag("HIRED_HYPNOTIST")
+$gd.removeGameFlag("HIRED_HYPNOTIST")
 ```
 
 #### setGameFlag(String): void
