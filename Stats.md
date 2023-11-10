@@ -1,4 +1,4 @@
-# Stats
+Stats are global integers stored in the GameData (`gd`) context.  They are used for cooldowns, statistics and other global purposes.
 
 | STAT | TYPE | DESCRIPTION | NOTES |
 | :--- | :--- | :--- | :--- |
