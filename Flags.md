@@ -1,6 +1,4 @@
-# Overview
-
-This is a reference of all the *known* flags used in Newlife.
+# Flags
 
 | Flag | Scope | Type | Description | Notes |
 | :--- | :---- | :--- | :---------- | :---- |
@@ -25,6 +23,7 @@ This is a reference of all the *known* flags used in Newlife.
 | `SEE_THROUGH` | PC/NPC | Item | Marks the clothing item as "see through" | |
 | `THIN` | PC/NPC | Item | Marks the clothing item as "thin" | |
 | `LOWCUT` | PC/NPC | Item | Marks the clothing item as "lowcut" | |
+| `LACY`  | PC/NPC | Item | Marks the clothing item as "lacy" | |
 
 ## Character
 
@@ -32,5 +31,18 @@ This is a reference of all the *known* flags used in Newlife.
 
 ## Items
 
-## Game Data
+## GameFlags
 
+| Flag | Scope | Type | Description | Notes |
+| :--- | :---- | :--- | :---------- | :---- |
+| `CAN_HIRE_HYPNOTISTS` | GameData	| GameFlag | | |
+| `DONE_STREET_PROSTITUTION_EVENT` | GameData	| GameFlag | | |
+| `FIRST_TIME_CAME_INSIDE` | GameData	| GameFlag | | |
+| `FIRST_TIME_CAME_INSIDE_UNSAFE` | GameData	| GameFlag | | |
+| `FIRST_TIME_FACE_DOWN_SOFA` | GameData	| GameFlag | | |
+| `HIRED_HYPNOTIST` | GameData	| GameFlag | | |
+| `PROSTITUTED_SELF_IN_HOTEL` | GameData	| GameFlag | | |
+| `REPEAT_SP_INTRO` | GameData	| GameFlag | | |
+| `SCARED_LOWLIVES` | GameData	| GameFlag | | |
+| `TEST_FLAG`| GameData	| GameFlag | | Used for testing new scenes |
+| `WALK_HOME_ALONE_FLASHED_BRA` | GameData	| GameFlag | | |
