@@ -390,7 +390,6 @@ These are stored internally as key-value pairs where the keys are strings and th
 Adds the specified key-value pairing to the map for this character, overriding any existing values for the key.
 
 **RELATED METHODS:**
-- [addFlag](Context-Objects#addflagstring-key-string-value-void)
 - [getFlag](Context-Objects#getflagstring-key-string)
 - [setFlag](Context-Objects#setflagstring-key-void)
 - [removeFlag](Context-Objects#removeflagstring-key-void)
