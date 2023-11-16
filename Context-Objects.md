@@ -371,7 +371,7 @@ Sets the character's arousal level to the "comfort" threshold, regardless of wha
 | Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
 | Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
 | Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
-| Set | *setArousalDiscomfort*, [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
+| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
 
 ----
 #### setArousalEnjoy(): void
@@ -384,7 +384,7 @@ Sets the character's arousal level to the "enjoy" threshold, regardless of what 
 | Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
 | Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
 | Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
-| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), *setArousalComfort*, [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
+| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
 
 ----
 #### setArousalClose(): void
@@ -397,7 +397,7 @@ Sets the character's arousal level to the "close" threshold, regardless of what 
 | Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
 | Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
 | Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
-| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), *setArousalClose*, [setArousalOrgasm](#setarousalorgasm-void) |
+| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
 
 ----
 #### setArousalOrgasm(): void
@@ -410,7 +410,7 @@ Sets the character's arousal level to the "orgasm" threshold, regardless of what
 | Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
 | Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
 | Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
-| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), *setArousalOrgasm* |
+| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
 
 ----
 ### Alcohol modifiers
