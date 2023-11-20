@@ -169,18 +169,56 @@ Arousal strongly affects *willpower* tests. It's relevant in some text as well: 
 ```
 
 ----
-#### addArousalHuge(): void
+#### addArousalTiny(): void
 
-Provides a very large increase to arousal.
+Provides a very small increase to the character's arousal level.
 
 **NOTES:**
-- The actual amount is *10*.
-- Use this only if something is supposed to be exceptionally arousing or if your scene wants to summarise an extended makeout in one action.
+- The actual amount is *1*.
+- Use this when something turns them on but not to a great extent, or as an additional bonus for having a relevant preference trait.
 
 **RELATED METHODS:**
 | Type | Methods |
 | :--- | :------ |
-| Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), *addArousalHuge* |
+| Add | *addArousalTiny*, [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
+| Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
+| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
+| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
+
+**Example:**
+- A character with the `OVERACTIVE_IMAGINATION` trait could get a tiny or small arousal boost when her partner says something sexual in addition to a small boost that applies to all characters.
+
+----
+#### addArousalSmall(): void
+
+Provides a small increase to the character's arousal level.
+
+**NOTES:**
+- The actual amount is *2*.
+- Use this for actions that are sexual but not massively so, such as light groping and so on.
+- You can also use it instead of Medium for sexual actions that the character doesn't especially enjoy, although if s/he *really* isn't into them then you can reduce arousal instead.
+
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addArousalTiny](#addarousaltiny-void), *addArousalSmall*, [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
+| Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
+| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
+| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
+
+----
+#### addArousalMedium(): void
+
+Provides a moderate increase to arousal. 
+
+**NOTES:**
+- The actual amount is *4*.
+- Use this for very sexual actions that the character enjoys
+
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), *addArousalMedium*, [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
 | Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
 | Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
 | Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
@@ -204,111 +242,37 @@ Provides a significant increase to arousal.
 
 
 ----
-#### addArousalMedium(): void
+#### addArousalHuge(): void
 
-Provides a moderate increase to arousal. 
-
-**NOTES:**
-- The actual amount is *4*.
-- Use this for very sexual actions that the character enjoys
-
-**RELATED METHODS:**
-| Type | Methods |
-| :--- | :------ |
-| Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), *addArousalMedium*, [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
-| Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
-| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
-| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
-
-----
-#### addArousalSmall(): void
-
-Provides a small increase to the character's arousal level.
-
-**NOTES:**
-- The actual amount is *2*.
-- Use this for actions that are sexual but not massively so, such as light groping and so on.
-- You can also use it instead of Medium for sexual actions that the character doesn't especially enjoy, although if s/he *really* isn't into them then you can reduce arousal instead.
-
-**RELATED METHODS:**
-| Type | Methods |
-| :--- | :------ |
-| Add | [addArousalTiny](#addarousaltiny-void), *addArousalSmall*, [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
-| Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
-| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
-| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
-
-----
-#### addArousalTiny(): void
-
-Provides a very small increase to the character's arousal level.
-
-**NOTES:**
-- The actual amount is *1*.
-- Use this when something turns them on but not to a great extent, or as an additional bonus for having a relevant preference trait.
-
-**RELATED METHODS:**
-| Type | Methods |
-| :--- | :------ |
-| Add | *addArousalTiny*, [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
-| Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
-| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
-| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
-
-**Example:**
-- A character with the `OVERACTIVE_IMAGINATION` trait could get a tiny or small arousal boost when her partner says something sexual in addition to a small boost that applies to all characters.
-
-----
-#### reduceArousalHuge(): void
-
-Provides a very large decrease to arousal.
+Provides a very large increase to arousal.
 
 **NOTES:**
 - The actual amount is *10*.
-- Use for situations that "kill the mood".
+- Use this only if something is supposed to be exceptionally arousing or if your scene wants to summarise an extended makeout in one action.
 
 **RELATED METHODS:**
 | Type | Methods |
 | :--- | :------ |
-| Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
+| Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), *addArousalHuge* |
 | Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
-| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), *reduceArousalHuge* | 
+| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
 | Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
 
 ----
-#### reduceArousalLarge(): void
+#### reduceArousalTiny(): void
 
-Provides a significant decrease to arousal.
+Provides a very small increase to the character's decrease level.
 
 **NOTES:**
-- The actual amount is *6*.
-- Use for when a character does something significantly against their partner's preference trait.
+- The actual amount is *1*.
+- Use for especially minor arousal-reducing actions.
 
 **RELATED METHODS:**
 | Type | Methods |
 | :--- | :------ |
 | Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
 | Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
-| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), *reduceArousalLarge*, [reduceArousalHuge](#reducearousalhuge-void) | 
-| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
-
-**Example:** The PC putting a condom on a man who hates them.
-
-----
-#### reduceArousalMedium(): void
-
-Provides a moderate decrease to arousal. 
-
-**NOTES:**
-- The actual amount is *4*.
-- Use when a character does something against their partner's preference trait.
-
-**RELATED METHODS:**
-| Type | Methods |
-| :--- | :------ |
-| Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
-| Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
-| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), *reduceArousalMedium*, [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
+| Reduce | *reduceArousalTiny*, [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
 | Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
 
 ----
@@ -331,21 +295,58 @@ Provides a small increase to the character's decrease level.
 **Example:** The PC talks about how she loves oral when her partner doesn't like it.
 
 ----
-#### reduceArousalTiny(): void
+#### reduceArousalMedium(): void
 
-Provides a very small increase to the character's decrease level.
+Provides a moderate decrease to arousal. 
 
 **NOTES:**
-- The actual amount is *1*.
-- Use for especially minor arousal-reducing actions.
+- The actual amount is *4*.
+- Use when a character does something against their partner's preference trait.
 
 **RELATED METHODS:**
 | Type | Methods |
 | :--- | :------ |
 | Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
 | Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
-| Reduce | *reduceArousalTiny*, [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
+| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), *reduceArousalMedium*, [reduceArousalLarge](#reducearousallarge-void), [reduceArousalHuge](#reducearousalhuge-void) | 
 | Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
+
+----
+#### reduceArousalLarge(): void
+
+Provides a significant decrease to arousal.
+
+**NOTES:**
+- The actual amount is *6*.
+- Use for when a character does something significantly against their partner's preference trait.
+
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
+| Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
+| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), *reduceArousalLarge*, [reduceArousalHuge](#reducearousalhuge-void) | 
+| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
+
+**Example:** The PC putting a condom on a man who hates them.
+
+----
+#### reduceArousalHuge(): void
+
+Provides a very large decrease to arousal.
+
+**NOTES:**
+- The actual amount is *10*.
+- Use for situations that "kill the mood".
+
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addArousalTiny](#addarousaltiny-void), [addArousalSmall](#addarousalsmall-void), [addArousalMedium](#addarousalmedium-void), [addArousalLarge](#addarousallarge-void), [addArousalHuge](#addarousalhuge-void) |
+| Condition | [isArousalComfort](#isarousalcomfort-void),[isArousalEnjoy](#isarousalenjoy-void), [isArousalClose](#isarousalclose-void),  [isArousalOrgasm](#isarousalorgasm-void) |
+| Reduce | [reduceArousalTiny](#reducearousaltiny-void), [reduceArousalSmall](#reducearousalsmall-void), [reduceArousalMedium](#reducearousalmedium-void), [reduceArousalLarge](#reducearousallarge-void), *reduceArousalHuge* | 
+| Set | [setArousalDiscomfort](#setarousaldiscomfort-void), [setArousalComfort](#setarousalcomfort-void), [setArousalEnjoy](#setarousalenjoy-void), [setArousalClose](#setarousalclose-void), [setArousalOrgasm](#setarousalorgasm-void) |
+
 
 ----
 #### setArousalDiscomfort(): void
@@ -415,16 +416,16 @@ Sets the character's arousal level to the "orgasm" threshold, regardless of what
 ----
 ### Alcohol modifiers
 
-Alcohol has a number of game effects, such as modifying *willpower* checks and a 'beer goggles' effect that adds to the attractiveness of all other characters. Your writing will sometimes need to consider drunkenness levels too.
+Alcohol has a number of game effects, such as modifying [willpower](Context-Objects#willpower) checks and a 'beer goggles' effect that adds to the attractiveness of all other characters. Your writing will sometimes need to consider drunkenness levels too.
 
 Call the methods to increase alcohol when a character drinks booze. 
 
 **NOTES:**
-- Where the PC is concerned you should check if she's known-pregnant first and block drinking. 
-- Alcohol for female NPCs should be checked as well if they might be pregnant.
+- Where the PC is concerned you should check if she's [isKnownPregnant](Context-Objects#isknownpregnant-boolean) first and block drinking. 
+- Alcohol for female NPCs should be checked as well if they might be pregnant using [isPregnant](Context-Objects#ispregnant-boolean).
 - It's rare you'll need to *reduce* alcohol. You could use this if they scene involves spending enough time without drinking for them to 'dry out'.
-- Use `clearAlcohol` for scenes that involve sleeping overnight or similar.
-
+- Use [clearAlcohol](Context-Objects#clearalcohol-void) for scenes that involve sleeping overnight or similar.
+- 
 
 ----
 #### addAlcoholSmall(): void
@@ -1727,6 +1728,7 @@ Returns `true` if the PC has the provided trait.
 **NOTES:**
 - This is a key method that you'll need to use a lot in almost any Newlife writing.
 - See the enum reference guide for a list of traits and discussion of how they're used.
+
 
 #### isKnownPregnant(): boolean
 
