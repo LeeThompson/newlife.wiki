@@ -425,59 +425,98 @@ Call the methods to increase alcohol when a character drinks booze.
 - It's rare you'll need to *reduce* alcohol. You could use this if they scene involves spending enough time without drinking for them to 'dry out'.
 - Use `clearAlcohol` for scenes that involve sleeping overnight or similar.
 
-----
-#### addAlcoholLarge(): void
-
-Provides a significant increase to the character's alcohol level, equivalent to a strong drink.
-
-----
-**NOTES:**
-- Opposite of [reduceAlcoholLarge](#reducealcohollarge-void).
-
-----
-#### addAlcoholMedium(): void
-
-Provides a moderate increase to the character's alcohol level.
-
-**NOTES:**
-- Opposite of [reduceAlcoholMedium](#reducealcoholmedium-void).
 
 ----
 #### addAlcoholSmall(): void
 
 Provides a small increase to the character's alcohol level, equivalent to a weak drink.
 
-**NOTES:**
-- Opposite of [reduceAlcoholSmall](#reducealcoholsmall-void).
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | *addAlcoholSmall*, [addAlcoholMedium](Context-Objects#addalcoholmedium-void), [addAlcoholLarge](Context-Objects#addalcohollarge-void) |
+| Condition | [isDrunk](Context-Objects#isdrunk-boolean), [isVeryDrunk](Context-Objects#isverydrunk-boolean), [isMaxDrunk](Context-Objects#ismaxdrunk-boolean) |
+| Reduce | [reduceAlcoholSmall](Context-Objects#reducealcoholsmall-void), [reduceAlcoholMedium](Context-Objects#reducealcoholmedium-void), [reduceAlcoholLarge](Context-Objects#reducealcohollarge-void) |
+| Set | [clearAlcohol](Context-Objects#clearalcohol-void) |
 
 ----
-#### reduceAlcoholLarge(): void
+#### addAlcoholMedium(): void
 
-Reduces the character's alcohol level by a significant amount.
+Provides a moderate increase to the character's alcohol level.
 
-**NOTES:**
-- Opposite of [addAlcoholLarge](#addalcohollarge-void).
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addAlcoholSmall](Context-Objects#addalcoholsmall-void), *addAlcoholMedium*, [addAlcoholLarge](Context-Objects#addalcohollarge-void) |
+| Condition | [isDrunk](Context-Objects#isdrunk-boolean), [isVeryDrunk](Context-Objects#isverydrunk-boolean), [isMaxDrunk](Context-Objects#ismaxdrunk-boolean) |
+| Reduce | [reduceAlcoholSmall](#reducealcoholsmall-void), [reduceAlcoholMedium](#reducealcoholmedium-void), [reduceAlcoholLarge](#reducealcohollarge-void) |
+| Set | [clearAlcohol](Context-Objects#clearalcohol-void) |
 
 ----
-#### reduceAlcoholMedium(): void
+#### addAlcoholLarge(): void
 
-Reduces the character's alcohol level by a moderate amount.
+Provides a significant increase to the character's alcohol level, equivalent to a strong drink.
 
-**NOTES:**
-- Opposite of [addAlcoholMedium](#addalcoholmedium-void).
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addAlcoholSmall](Context-Objects#addalcoholsmall-void), [addAlcoholMedium](Context-Objects#addalcoholmedium-void), *addAlcoholLarge* |
+| Condition | [isDrunk](Context-Objects#isdrunk-boolean), [isVeryDrunk](Context-Objects#isverydrunk-boolean), [isMaxDrunk](Context-Objects#ismaxdrunk-boolean) |
+| Reduce | [reduceAlcoholSmall](Context-Objects#reducealcoholsmall-void), [reduceAlcoholMedium](Context-Objects#reducealcoholmedium-void), [reduceAlcoholLarge](Context-Objects#reducealcohollarge-void) |
+| Set | [clearAlcohol](Context-Objects#clearalcohol-void) |
 
 ----
 #### reduceAlcoholSmall(): void
 
 Reduces the character's alcohol level by a small amount.
 
-**NOTES:**
-- Opposite of [addAlcoholSmall](#addalcoholsmall-void).
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addAlcoholSmall](Context-Objects#addalcoholsmall-void), [addAlcoholMedium](Context-Objects#addalcoholmedium-void), [addAlcoholLarge](Context-Objects#addalcohollarge-void) |
+| Condition | [isDrunk](Context-Objects#isdrunk-boolean), [isVeryDrunk](Context-Objects#isverydrunk-boolean), [isMaxDrunk](Context-Objects#ismaxdrunk-boolean) |
+| Reduce | *reduceAlcoholSmall*, [reduceAlcoholMedium](Context-Objects#reducealcoholmedium-void), [reduceAlcoholLarge](Context-Objects#reducealcohollarge-void) |
+| Set | [clearAlcohol](Context-Objects#clearalcohol-void) |
+
+----
+#### reduceAlcoholMedium(): void
+
+Reduces the character's alcohol level by a moderate amount.
+
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addAlcoholSmall](Context-Objects#addalcoholsmall-void), [addAlcoholMedium](Context-Objects#addalcoholmedium-void), [addAlcoholLarge](Context-Objects#addalcohollarge-void) |
+| Condition | [isDrunk](Context-Objects#isdrunk-boolean), [isVeryDrunk](Context-Objects#isverydrunk-boolean), [isMaxDrunk](Context-Objects#ismaxdrunk-boolean) |
+| Reduce | [reduceAlcoholSmall](Context-Objects#reducealcoholsmall-void), *reduceAlcoholMedium*, [reduceAlcoholLarge](Context-Objects#reducealcohollarge-void) |
+| Set | [clearAlcohol](Context-Objects#clearalcohol-void) |
+
+----
+#### reduceAlcoholLarge(): void
+
+Reduces the character's alcohol level by a significant amount.
+
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addAlcoholSmall](Context-Objects#addalcoholsmall-void), [addAlcoholMedium](Context-Objects#addalcoholmedium-void), [addAlcoholLarge](Context-Objects#addalcohollarge-void) |
+| Condition | [isDrunk](Context-Objects#isdrunk-boolean), [isVeryDrunk](Context-Objects#isverydrunk-boolean), [isMaxDrunk](Context-Objects#ismaxdrunk-boolean) |
+| Reduce | [reduceAlcoholSmall](Context-Objects#reducealcoholsmall-void), [reduceAlcoholMedium](Context-Objects#reducealcoholmedium-void), *reduceAlcoholLarge* |
+| Set | [clearAlcohol](Context-Objects#clearalcohol-void) |
+
 
 ----
 #### clearAlcohol(): void
 
 Sets the character's alcohol level to zero.
+
+**RELATED METHODS:**
+| Type | Methods |
+| :--- | :------ |
+| Add | [addAlcoholSmall](Context-Objects#addalcoholsmall-void), [addAlcoholMedium](Context-Objects#addalcoholmedium-void), [addAlcoholLarge](Context-Objects#addalcohollarge-void) |
+| Condition | [isDrunk](Context-Objects#isdrunk-boolean), [isVeryDrunk](Context-Objects#isverydrunk-boolean), [isMaxDrunk](Context-Objects#ismaxdrunk-boolean) |
+| Reduce | [reduceAlcoholSmall](Context-Objects#reducealcoholsmall-void), [reduceAlcoholMedium](Context-Objects#reducealcoholmedium-void), [reduceAlcoholLarge](Context-Objects#reducealcohollarge-void) |
+| Set | *clearAlcohol* |
 
 ----
 ### Persistent Character Flags
@@ -885,8 +924,12 @@ Returns `true` if the character counts as drunk or higher.
 - Alcohol's effect on willpower tests is handled *automatically*, you don't need to write modifiers based on it.
 
 **RELATED METHODS:**
-- [isVeryDrunk](Context-Objects#isverydrunk-boolean)
-- [isMaxDrunk](Context-Objects#ismaxdrunk-boolean)
+| Type | Methods |
+| :--- | :------ |
+| Add | [addAlcoholSmall](Context-Objects#addalcoholsmall-void), [addAlcoholMedium](Context-Objects#addalcoholmedium-void), [addAlcoholLarge](Context-Objects#addalcohollarge-void) |
+| Condition | *isDrunk*, [isVeryDrunk](Context-Objects#isverydrunk-boolean), [isMaxDrunk](Context-Objects#ismaxdrunk-boolean) |
+| Reduce | [reduceAlcoholSmall](Context-Objects#reducealcoholsmall-void), [reduceAlcoholMedium](Context-Objects#reducealcoholmedium-void), [reduceAlcoholLarge](Context-Objects#reducealcohollarge-void) |
+| Set | [clearAlcohol](Context-Objects#clearalcohol-void) |
 
 ----
 ### isVeryDrunk(): boolean
@@ -897,8 +940,12 @@ Returns `true` if the character is very drunk.
 - At this level they may need alternative paths where they slur their words, fall over, say something they shouldn't or generally make other 'boozy' mistakes.
 
 **RELATED METHODS:**
-- [isDrunk](Context-Objects#isdrunk-boolean)
-- [isMaxDrunk](Context-Objects#ismaxdrunk-boolean)
+| Type | Methods |
+| :--- | :------ |
+| Add | [addAlcoholSmall](Context-Objects#addalcoholsmall-void), [addAlcoholMedium](Context-Objects#addalcoholmedium-void), [addAlcoholLarge](Context-Objects#addalcohollarge-void) |
+| Condition | [isDrunk](Context-Objects#isdrunk-boolean), *isVeryDrunk*, [isMaxDrunk](Context-Objects#ismaxdrunk-boolean) |
+| Reduce | [reduceAlcoholSmall](Context-Objects#reducealcoholsmall-void), [reduceAlcoholMedium](Context-Objects#reducealcoholmedium-void), [reduceAlcoholLarge](Context-Objects#reducealcohollarge-void) |
+| Set | [clearAlcohol](Context-Objects#clearalcohol-void) |
 
 ----
 ### isMaxDrunk(): boolean
@@ -906,11 +953,15 @@ Returns `true` if the character is very drunk.
 Returns `true` if the character has reached the maximum drunkenness level.
 
 **NOTES:** 
-- Newlife doesn't have characters passing out, but at this level they might need to call an end to an evening early, be helped home, or start  feeling sick. Characters who drink this much should also have a hangover the next day if your scene is one that lasts overnight.
+- Newlife doesn't have characters passing out, but at this level they might need to call an end to an evening early, be helped home, or start feeling sick. Characters who drink this much should also have a hangover the next day if your scene is one that lasts overnight.
 
 **RELATED METHODS:**
-- [isDrunk](Context-Objects#isdrunk-boolean)
-- [isVeryDrunk](Context-Objects#isverydrunk-boolean)
+| Type | Methods |
+| :--- | :------ |
+| Add | [addAlcoholSmall](Context-Objects#addalcoholsmall-void), [addAlcoholMedium](Context-Objects#addalcoholmedium-void), [addAlcoholLarge](Context-Objects#addalcohollarge-void) |
+| Condition | [isDrunk](Context-Objects#isdrunk-boolean), [isVeryDrunk](Context-Objects#isverydrunk-boolean), *isMaxDrunk* |
+| Reduce | [reduceAlcoholSmall](Context-Objects#reducealcoholsmall-void), [reduceAlcoholMedium](Context-Objects#reducealcoholmedium-void), [reduceAlcoholLarge](Context-Objects#reducealcohollarge-void) |
+| Set | [clearAlcohol](Context-Objects#clearalcohol-void) |
 
 ----
 ### getStrength(): int
@@ -1568,6 +1619,7 @@ You should avoid having a total modifier of more than 30 or less than -30 if pos
 A very easy willpower test that an average character wouldn't be likely to fail unless she was actually at the orgasm level of arousal. 
 
 **NOTES:**
+- Modifier is required.  If omitted, no exception will occur but the result will always fail.
 - Rarely used in writing, but an option if you want tests that will only be failed by characters with low willpower, bad luck or additional negative modifiers.
 
 #### testWillNormal(int modifier): boolean
@@ -1575,6 +1627,7 @@ A very easy willpower test that an average character wouldn't be likely to fail 
 A willpower test that with a modifier of 0 will be failed by an average character at around the `CLOSE` arousal state. 
 
 **NOTES:**
+- Modifier is required.  If omitted, no exception will occur but the result will always fail.
 - The main one to use in sex scenes.
 
 #### testWillHard(int modifier): boolean
@@ -1582,6 +1635,7 @@ A willpower test that with a modifier of 0 will be failed by an average characte
 A willpower test that with a modifier of 0 will be failed by an average character at around the `ENJOY` arousal state. 
 
 **NOTES:**
+- Modifier is required.  If omitted, no exception will occur but the result will always fail.
 - A common test in makeout scenes or similar ones that don't expect to push the PC all the way to orgasm.
 
 #### testWillVeryHard(int modifier): boolean
@@ -1589,6 +1643,7 @@ A willpower test that with a modifier of 0 will be failed by an average characte
 A willpower test that with a modifier of 0 will be failed by an average character at around the `COMFORT` arousal state. 
 
 **NOTES:**
+- Modifier is required.  If omitted, no exception will occur but the result will always fail.
 - Probably won't be commonly used due to its excessive difficulty: comfort is a very low threshold to use for disabling player actions. 
 - You could use it for very negative actions though that imply the PC is disgusted with her partner. Of course if she's with a partner then you should be using the maleNpc willpower method instead...
 
