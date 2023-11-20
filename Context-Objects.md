@@ -425,7 +425,6 @@ Call the methods to increase alcohol when a character drinks booze.
 - Alcohol for female NPCs should be checked as well if they might be pregnant using [isPregnant](Context-Objects#ispregnant-boolean).
 - It's rare you'll need to *reduce* alcohol. You could use this if they scene involves spending enough time without drinking for them to 'dry out'.
 - Use [clearAlcohol](Context-Objects#clearalcohol-void) for scenes that involve sleeping overnight or similar.
-- 
 
 ----
 #### addAlcoholSmall(): void
@@ -1584,7 +1583,7 @@ Returns `true` if the PC's stress level is over the 'high' threshold.
 
 #### isExtremeStress(): boolean
 
-Returns `true` if the PC is over the 'extreme' stress threshold. `isStressHigh` is more usually checked in writing so this will probably be used quite rarely.
+Returns `true` if the PC is over the 'extreme' stress threshold. [isHighStress](Context-Objects#ishighstress-boolean) is more usually checked in writing so this will probably be used quite rarely.
 
 #### isMaxStress(): boolean
 
@@ -1596,9 +1595,14 @@ These run a willpower test that is not related to a specific NPC. For willpower 
 
 Willpower should be used to block access to actions. It shouldn't be used to access special content as that would then be unavailable to `IRON_WILL` characters.
 
-Willpower tests are *primarily* based on *arousal*, but with additional modifiers on alcohol, traits, relationships and so on. There's also a random element.
+Willpower tests are upon a number of elements:
+- [arousal](Context-Objects#arousal-modifiers) (primary)
+- [alcohol](Context-Objects#alcohol-modifiers)
+- *traits*
+- *relationships*
+- randomness
 
-Willpower methods have an optional integer modifier. This affects the difficulty of the willpower test. If there are specific traits or whatever that would affect the PC's willpower test in your specific action but not in general then you should check for them and vary the modifier appropriately. 
+Willpower methods have an *optional* integer modifier. This affects the difficulty of the willpower test. If there are specific traits or whatever that would affect the PC's willpower test in your specific action but not in general then you should check for them and vary the modifier appropriately. 
 
 **USAGE:**
 For instance if the willpower test is to enable the ability to ask him to wear a condom then it should get an additional penalty if the PC has the `LIKES_BARE` trait.
@@ -1610,9 +1614,11 @@ For instance if the willpower test is to enable the ability to ask him to wear a
 
 #### Modifiers
 
-Modifiers should usually be multiples of 5 or 10 as arousal is internally on a 100-point scale so single point modifiers are fairly insignificant. 
-Generally a small bonus/penalty would be +/- 5, a moderate one +/-10, a major one +/-20 and a massive one +/- 30. 
-You should avoid having a total modifier of more than 30 or less than -30 if possible and even these are quite extreme values.
+When not passing in a modifier be sure to use the `#if($w.testWillEasy())` syntax and **not** `#if($w.testWillEasy)`.  The latter will always fail (return `false`).
+
+- Modifiers should usually be multiples of 5 or 10 as arousal is internally on a 100-point scale so single point modifiers are fairly insignificant. 
+- Generally a small bonus/penalty would be +/- 5, a moderate one +/-10, a major one +/-20 and a massive one +/- 30. 
+- You should avoid having a total modifier of more than 30 or less than -30 if possible and even these are quite extreme values.
 
 
 #### testWillEasy(int modifier): boolean
@@ -1620,7 +1626,6 @@ You should avoid having a total modifier of more than 30 or less than -30 if pos
 A very easy willpower test that an average character wouldn't be likely to fail unless she was actually at the orgasm level of arousal. 
 
 **NOTES:**
-- Modifier is required.  If omitted, no exception will occur but the result will always fail.
 - Rarely used in writing, but an option if you want tests that will only be failed by characters with low willpower, bad luck or additional negative modifiers.
 
 #### testWillNormal(int modifier): boolean
@@ -1628,7 +1633,6 @@ A very easy willpower test that an average character wouldn't be likely to fail 
 A willpower test that with a modifier of 0 will be failed by an average character at around the `CLOSE` arousal state. 
 
 **NOTES:**
-- Modifier is required.  If omitted, no exception will occur but the result will always fail.
 - The main one to use in sex scenes.
 
 #### testWillHard(int modifier): boolean
@@ -1636,7 +1640,6 @@ A willpower test that with a modifier of 0 will be failed by an average characte
 A willpower test that with a modifier of 0 will be failed by an average character at around the `ENJOY` arousal state. 
 
 **NOTES:**
-- Modifier is required.  If omitted, no exception will occur but the result will always fail.
 - A common test in makeout scenes or similar ones that don't expect to push the PC all the way to orgasm.
 
 #### testWillVeryHard(int modifier): boolean
@@ -1644,7 +1647,6 @@ A willpower test that with a modifier of 0 will be failed by an average characte
 A willpower test that with a modifier of 0 will be failed by an average character at around the `COMFORT` arousal state. 
 
 **NOTES:**
-- Modifier is required.  If omitted, no exception will occur but the result will always fail.
 - Probably won't be commonly used due to its excessive difficulty: comfort is a very low threshold to use for disabling player actions. 
 - You could use it for very negative actions though that imply the PC is disgusted with her partner. Of course if she's with a partner then you should be using the maleNpc willpower method instead...
 
