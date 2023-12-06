@@ -126,8 +126,7 @@ Character methods are available on *all* character objects: playerCharacter, mal
 ----
 ## Actions
 
-### Arousal modifiers
-------
+### <h1>Arousal modifiers</h1>
 
 Arousal is internally tracked as a numeric value but for writing purposes you'll want to check if it's within certain ranges: see the *Arousal getters* for more information.
 Arousal strongly affects *willpower* tests. It's relevant in some text as well: actions will often need to check arousal levels or have alternative descriptions for different levels, and descriptions of characters will often need to vary based on this.
@@ -417,7 +416,6 @@ Sets the character's arousal level to the "orgasm" threshold, regardless of what
 
 ----
 ### Alcohol modifiers
-------
 
 Alcohol has a number of game effects, such as modifying [willpower](Context-Objects#willpower) checks and a 'beer goggles' effect that adds to the attractiveness of all other characters. Your writing will sometimes need to consider drunkenness levels too.
 
