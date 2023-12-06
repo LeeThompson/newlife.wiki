@@ -417,6 +417,7 @@ Sets the character's arousal level to the "orgasm" threshold, regardless of what
 
 ----
 ### Alcohol modifiers
+------
 
 Alcohol has a number of game effects, such as modifying [willpower](Context-Objects#willpower) checks and a 'beer goggles' effect that adds to the attractiveness of all other characters. Your writing will sometimes need to consider drunkenness levels too.
 
